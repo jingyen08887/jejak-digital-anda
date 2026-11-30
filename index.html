@@ -567,8 +567,8 @@ body {
 
 <div class="phone">
 
-    <!-- WELCOME PAGE: FIRST VISIT ONLY -->
-    <section id="home" class="page home">
+    <!-- WELCOME PAGE -->
+    <section id="home" class="page home active">
         <div class="welcome-label">KEMPEN KESEDARAN DIGITAL</div>
 
         <h1>JEJAK<br>DIGITAL ANDA</h1>
@@ -804,21 +804,10 @@ function go(id) {
 }
 
 
-/* FIRST VISIT / RETURN VISIT */
+/* START ACTIVITY */
 function startExperience() {
-    localStorage.setItem('welcomeShown', 'true');
     go('feed');
 }
-
-window.addEventListener('DOMContentLoaded', function () {
-    const welcomeShown = localStorage.getItem('welcomeShown');
-
-    if (welcomeShown === 'true') {
-        go('feed');
-    } else {
-        go('home');
-    }
-});
 
 
 /* ACTION RESULTS */
@@ -891,11 +880,14 @@ function choose(action) {
 }
 
 
-/* RESTART: NEVER SHOW WELCOME AGAIN */
+/* RESTART: RETURN TO FEED, NOT WELCOME */
 function restart() {
-    localStorage.setItem('welcomeShown', 'true');
     go('feed');
 }
+
+
+/* INITIAL PAGE: WELCOME EVERY TIME THE WEBSITE IS OPENED */
+go('home');
 
 </script>
 
