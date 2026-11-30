@@ -15,116 +15,117 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #eeeaf5;
-    color: #262626;
+    background: linear-gradient(135deg, #fce4ec, #eadcf8);
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    padding: 20px 10px;
+    align-items: center;
+    padding: 20px;
+    color: #333;
 }
 
 .phone {
     width: 100%;
     max-width: 420px;
     min-height: 750px;
-    background: #fff;
+    background: white;
     border-radius: 28px;
     overflow: hidden;
-    box-shadow: 0 8px 30px rgba(70, 45, 90, 0.15);
     position: relative;
+    box-shadow: 0 12px 35px rgba(80, 40, 100, 0.2);
+    padding-bottom: 65px;
 }
 
 .page {
     display: none;
-    min-height: 750px;
+    animation: fadeIn 0.3s ease;
 }
 
 .page.active {
     display: block;
 }
 
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
 /* WELCOME PAGE */
 .home {
-    background: linear-gradient(145deg, #f9dff0, #e4d9ff, #d8e8ff);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+    min-height: 750px;
     padding: 35px 25px;
+    background: linear-gradient(150deg, #f8d9ed, #d9c8f4, #fce8ef);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
 }
 
 .home.active {
     display: flex;
 }
 
-.home-content {
-    width: 100%;
-}
-
-.home-label {
-    font-size: 12px;
-    letter-spacing: 2px;
-    color: #785b91;
+.welcome-label {
+    background: rgba(255,255,255,0.65);
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #76518b;
     font-weight: bold;
-    margin-bottom: 25px;
-}
-
-.home-icon {
-    font-size: 65px;
-    margin-bottom: 20px;
-}
-
-.home h1 {
-    font-size: 31px;
-    color: #68477e;
-    line-height: 1.25;
-    margin-bottom: 14px;
-}
-
-.home h2 {
-    font-size: 17px;
-    color: #785b91;
-    font-weight: normal;
-    margin-bottom: 25px;
-}
-
-.home-description {
-    font-size: 14px;
-    line-height: 1.7;
-    color: #665b70;
     margin-bottom: 35px;
 }
 
-.home-highlight {
-    background: rgba(255,255,255,0.55);
-    border-radius: 15px;
-    padding: 15px;
-    margin-bottom: 28px;
-    color: #68477e;
-    font-size: 14px;
-    font-weight: bold;
+.home h1 {
+    font-size: 36px;
+    color: #67427d;
+    line-height: 1.25;
+    margin-bottom: 18px;
 }
 
-.main-btn {
-    background: #8863a5;
-    color: white;
+.home p {
+    color: #705b7b;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.home .main-message {
+    margin-top: 35px;
+    font-size: 19px;
+    font-weight: bold;
+    color: #704a84;
+}
+
+.home .sub-message {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.start-btn {
+    margin-top: 45px;
     border: none;
+    background: #865ca0;
+    color: white;
     padding: 15px 35px;
     border-radius: 30px;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: bold;
     cursor: pointer;
-    letter-spacing: 1px;
-    box-shadow: 0 4px 12px rgba(100, 70, 130, 0.2);
+    box-shadow: 0 5px 15px rgba(90,50,120,0.2);
 }
 
-/* INSTAGRAM FEED */
+.start-btn:hover {
+    background: #704786;
+}
+
+/* INSTAGRAM HEADER */
 .topbar {
-    height: 58px;
+    height: 55px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 17px;
+    padding: 0 16px;
     border-bottom: 1px solid #eee;
 }
 
@@ -132,454 +133,723 @@ body {
     font-family: cursive;
     font-size: 25px;
     font-weight: bold;
+    color: #333;
 }
 
 .top-icons {
-    display: flex;
-    gap: 17px;
-    font-size: 21px;
+    font-size: 22px;
 }
 
+/* STORIES */
 .stories {
     display: flex;
-    gap: 13px;
+    gap: 14px;
     padding: 13px 12px;
-    overflow-x: auto;
+    overflow: hidden;
     border-bottom: 1px solid #eee;
 }
 
 .story {
-    min-width: 63px;
+    min-width: 58px;
     text-align: center;
-    font-size: 11px;
+    font-size: 10px;
+    color: #555;
 }
 
 .story-circle {
-    width: 58px;
-    height: 58px;
+    width: 55px;
+    height: 55px;
     border-radius: 50%;
+    padding: 3px;
+    margin: auto auto 5px;
     background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 5px;
 }
 
 .story-inner {
-    width: 51px;
-    height: 51px;
-    border-radius: 50%;
-    background: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 25px;
+    width: 100%;
+    height: 100%;
+    background: #f4e5f3;
     border: 2px solid white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
 }
 
-.post-header {
+/* POST */
+.post-user {
     display: flex;
     align-items: center;
-    padding: 10px 13px;
-    gap: 9px;
+    gap: 10px;
+    padding: 11px 14px;
 }
 
 .avatar {
-    width: 35px;
-    height: 35px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    background: linear-gradient(45deg, #e6b5d8, #a99adf);
+    background: linear-gradient(135deg, #e5c3ed, #f4b9cf);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
+    font-size: 19px;
 }
 
-.post-user {
+.username {
     font-size: 13px;
     font-weight: bold;
 }
 
-.post-location {
+.location {
     font-size: 10px;
-    color: #777;
+    color: #888;
     margin-top: 3px;
 }
 
 .more {
     margin-left: auto;
-    font-weight: bold;
+    font-size: 20px;
 }
 
+/* POST IMAGE */
 .post-image {
-    height: 190px;
-    background: linear-gradient(145deg, #f5d9eb, #d9d2f4);
+    height: 230px;
+    background: linear-gradient(135deg, #f3d9e9, #d9c9ee);
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     position: relative;
-    overflow: hidden;
 }
 
-.photo-card {
-    width: 125px;
-    height: 145px;
-    border-radius: 13px;
-    background: rgba(255,255,255,0.65);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    box-shadow: 0 5px 15px rgba(80,50,100,0.1);
+.photo-emoji {
+    font-size: 95px;
 }
 
-.photo-card .person {
-    font-size: 65px;
-}
-
-.photo-card span {
-    font-size: 11px;
-    color: #7c6289;
-    margin-top: 5px;
-}
-
-.photo-warning {
+.photo-label {
     position: absolute;
     bottom: 12px;
-    right: 12px;
-    background: rgba(255,255,255,0.9);
-    color: #a44d75;
-    font-size: 10px;
-    padding: 6px 9px;
+    background: rgba(255,255,255,0.85);
+    padding: 6px 12px;
     border-radius: 15px;
+    font-size: 11px;
+    color: #70547b;
 }
 
+/* POST CONTENT */
 .post-actions {
+    padding: 9px 14px 3px;
+    font-size: 23px;
     display: flex;
-    gap: 14px;
-    padding: 10px 13px 5px;
-    font-size: 22px;
+    gap: 15px;
 }
 
-.likes {
-    padding: 0 13px;
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 6px;
-}
-
-.caption {
-    padding: 0 13px;
+.post-caption {
+    padding: 4px 14px;
     font-size: 12px;
     line-height: 1.5;
 }
 
 .comments {
-    padding: 7px 13px;
+    padding: 4px 14px;
     font-size: 11px;
-    line-height: 1.6;
     color: #555;
+    line-height: 1.55;
 }
 
 .notice {
-    margin: 7px 13px;
+    margin: 8px 14px;
+    background: #fff1f5;
+    border-left: 3px solid #e78ba9;
     padding: 8px 10px;
-    background: #fff4f8;
-    color: #a34d75;
-    border-radius: 8px;
-    font-size: 10px;
+    font-size: 11px;
+    color: #9a5270;
+    border-radius: 5px;
 }
 
-.choice-section {
-    padding: 10px 13px 16px;
-}
-
-.choice-title {
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 9px;
+/* QUESTION */
+.question-heading {
+    padding: 13px 15px 10px;
     text-align: center;
+    background: #faf5fc;
+    border-top: 1px solid #eee;
 }
 
-.choice-grid {
+.question-heading h2 {
+    color: #744c89;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.question-heading p {
+    font-size: 11px;
+    color: #777;
+}
+
+/* CHOICES */
+.choice-list {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 9px;
+    padding: 10px 12px 18px;
 }
 
-.choice-btn {
-    border: 1px solid #e5d9ed;
-    background: #faf7fc;
-    border-radius: 10px;
-    padding: 11px 5px;
-    font-size: 12px;
-    color: #604875;
-    font-weight: bold;
+.choice {
+    min-height: 82px;
+    border: 1px solid #eadced;
+    background: #fff;
+    border-radius: 13px;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
     cursor: pointer;
+    transition: 0.2s;
 }
 
-.choice-btn:active {
-    background: #eee1f6;
+.choice:hover {
+    background: #f9effb;
+    border-color: #c9a5d6;
+    transform: translateY(-2px);
+}
+
+.choice .emoji {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.choice strong {
+    color: #68477a;
+    font-size: 11px;
+}
+
+.choice small {
+    font-size: 9px;
+    color: #888;
+    margin-top: 4px;
 }
 
 /* RESULT PAGE */
 .result-page {
-    padding: 25px 20px 30px;
-    background: #fff;
-}
-
-.result-heading {
+    padding: 35px 23px;
+    min-height: 650px;
     text-align: center;
-    margin-bottom: 20px;
+    background: linear-gradient(160deg, #fff, #faf1fb);
 }
 
-.result-heading .small-label {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #9675a9;
+.result-icon {
+    font-size: 65px;
+    margin: 30px 0 15px;
+}
+
+.result-page h2 {
+    color: #704b84;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.result-tag {
+    display: inline-block;
+    background: #f0e3f5;
+    color: #79558a;
+    padding: 8px 17px;
+    border-radius: 20px;
     font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.result-heading h2 {
-    font-size: 24px;
-    color: #68477e;
-}
-
-.result-action {
-    text-align: center;
-    background: #f8f1fb;
-    border-radius: 15px;
-    padding: 13px;
-    margin-bottom: 16px;
-}
-
-.result-action h3 {
-    font-size: 15px;
-    color: #68477e;
-    margin-bottom: 5px;
-}
-
-.result-action p {
     font-size: 12px;
-    color: #777;
+    margin: 12px 0 20px;
 }
 
-/* VISUAL PANELS */
-.visual-panel {
-    border-radius: 17px;
-    min-height: 155px;
-    padding: 18px 12px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 17px;
-    text-align: center;
-    overflow: hidden;
-}
-
-.visual-panel.negative {
-    background: linear-gradient(135deg, #fbe3ec, #f5d8df);
-}
-
-.visual-panel.positive {
-    background: linear-gradient(135deg, #e2f5e9, #d9edf8);
-}
-
-.visual-panel.neutral {
-    background: linear-gradient(135deg, #f0e9fa, #e5e2fa);
-}
-
-.visual-emoji {
-    font-size: 54px;
-    margin-bottom: 7px;
-}
-
-.visual-caption {
-    font-size: 12px;
-    font-weight: bold;
-    color: #725a7f;
-}
-
-.comment-bubbles {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    align-items: flex-start;
-}
-
-.bubble {
-    background: white;
-    padding: 9px 12px;
-    border-radius: 13px;
-    font-size: 12px;
-    color: #8d405e;
-    box-shadow: 0 2px 5px rgba(80,40,60,0.06);
-    max-width: 90%;
-}
-
-.bubble:nth-child(2) {
-    align-self: flex-end;
-}
-
-.bubble:nth-child(3) {
-    align-self: flex-start;
-}
-
-.impact-title {
+.result-page p {
     font-size: 14px;
-    font-weight: bold;
-    color: #68477e;
-    margin-bottom: 10px;
+    line-height: 1.7;
+    color: #666;
 }
 
-.impact-list {
-    list-style: none;
-    margin-bottom: 18px;
-}
-
-.impact-list li {
-    background: #faf7fc;
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-bottom: 7px;
-    font-size: 13px;
-    color: #51465b;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-}
-
-.impact-list li span {
-    font-size: 17px;
-}
-
-.consequence {
+.result-note {
+    margin-top: 25px;
+    background: white;
+    border-radius: 15px;
+    padding: 17px;
     font-size: 13px;
     line-height: 1.6;
-    text-align: center;
-    color: #62566a;
-    margin-bottom: 17px;
+    color: #765c80;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
 }
 
-.next-btn {
-    width: 100%;
-    padding: 13px;
+/* REFLECTION PAGE */
+.reflection {
+    padding: 25px 20px;
+    min-height: 650px;
+    background: linear-gradient(160deg, #fff, #f7edf9);
+}
+
+.reflection h2 {
+    text-align: center;
+    color: #744c89;
+    margin: 20px 0 10px;
+    font-size: 24px;
+}
+
+.reflection-intro {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.reflect-card {
+    background: white;
+    padding: 17px;
+    border-radius: 14px;
+    margin-bottom: 13px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    font-size: 13px;
+    line-height: 1.6;
+    color: #654b72;
+}
+
+.reflect-number {
+    color: #b27bc2;
+    font-weight: bold;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+/* BUTTONS */
+.action-btn {
     border: none;
-    border-radius: 25px;
-    background: #8863a5;
+    background: #865ca0;
     color: white;
+    padding: 13px 23px;
+    border-radius: 25px;
     font-size: 13px;
     font-weight: bold;
     cursor: pointer;
-    letter-spacing: 0.5px;
+    margin-top: 22px;
 }
 
-.step-indicator {
-    text-align: center;
-    font-size: 10px;
-    color: #a18ba9;
-    margin-top: 12px;
-}
-
-/* CLOSING PAGE */
-.closing {
-    background: linear-gradient(145deg, #f8e0ef, #e7ddfb, #dce9fa);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 30px 25px;
-}
-
-.closing.active {
-    display: flex;
-}
-
-.closing-content {
-    width: 100%;
-}
-
-.closing-icon {
-    font-size: 65px;
-    margin-bottom: 22px;
-}
-
-.closing h1 {
-    font-size: 29px;
-    color: #68477e;
-    line-height: 1.3;
-    margin-bottom: 18px;
-}
-
-.closing p {
-    font-size: 14px;
-    color: #665b70;
-    line-height: 1.7;
-    margin-bottom: 30px;
-}
-
-.closing-quote {
-    background: rgba(255,255,255,0.55);
-    padding: 17px;
-    border-radius: 15px;
-    color: #68477e;
-    font-size: 14px;
-    font-weight: bold;
-    line-height: 1.6;
-    margin-bottom: 30px;
+.action-btn:hover {
+    background: #704786;
 }
 
 /* BOTTOM NAV */
 .bottom-nav {
-    height: 48px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 58px;
+    background: white;
     border-top: 1px solid #eee;
     display: flex;
     justify-content: space-around;
     align-items: center;
-    font-size: 21px;
-    background: white;
+    z-index: 5;
 }
 
+.nav-item {
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+    color: #555;
+}
+
+/* MOBILE */
 @media (max-width: 600px) {
     body {
         padding: 0;
         background: white;
+        align-items: flex-start;
     }
 
     .phone {
+        width: 100%;
+        min-height: 100vh;
         border-radius: 0;
         box-shadow: none;
+    }
+
+    .home {
         min-height: 100vh;
     }
 
-    .page {
-        min-height: 100vh;
+    .stories {
+        padding: 8px 10px;
+        gap: 9px;
     }
 
-    .home, .closing {
-        min-height: 100vh;
+    .story {
+        min-width: 50px;
+        font-size: 9px;
+    }
+
+    .story-circle {
+        width: 45px;
+        height: 45px;
+    }
+
+    .post-user {
+        padding: 8px 12px;
+    }
+
+    .avatar {
+        width: 32px;
+        height: 32px;
     }
 
     .post-image {
-        height: 155px;
+        height: 150px;
     }
 
-    .photo-card {
-        height: 120px;
-        width: 105px;
+    .photo-emoji {
+        font-size: 65px;
     }
 
-    .photo-card .person {
-        font-size: 53px;
+    .post-actions {
+        padding: 7px 12px 2px;
+        font-size: 21px;
     }
 
-    .choice-btn {
-        padding: 10px 4px;
+    .post-caption {
+        font-size: 12px;
+        padding: 3px 12px;
+    }
+
+    .comments {
+        padding: 2px 12px;
+        font-size: 11px;
+        line-height: 1.45;
+    }
+
+    .notice {
+        margin: 7px 12px;
+        padding: 7px;
+        font-size: 11px;
+    }
+
+    .question-heading {
+        padding: 9px 12px;
+    }
+
+    .question-heading h2 {
+        font-size: 17px;
+    }
+
+    .choice-list {
+        gap: 7px;
+        padding: 0 10px 18px;
+    }
+
+    .choice {
+        min-height: 75px;
+        padding: 8px 6px;
+    }
+
+    .choice .emoji {
+        font-size: 20px;
+    }
+
+    .choice strong {
+        font-size: 11px;
+    }
+
+    .choice small {
+        font-size: 9px;
     }
 }
+
+/* VERSION 1.3: REALISTIC RESULT SCREENS */
+.result-page {
+    padding: 22px 16px 30px;
+    min-height: 750px;
+    text-align: left;
+    background: #f7f4f8;
+    color: #262626;
+}
+.result-top {
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:18px; font-size:13px; color:#6e527d;
+}
+.result-top strong {font-size:12px; letter-spacing:1px;}
+.result-card {
+    background:#fff; border:1px solid #eee; border-radius:15px;
+    overflow:hidden; margin-bottom:14px;
+    box-shadow:0 2px 8px rgba(40,20,50,.04);
+}
+.result-user {
+    display:flex; align-items:center; gap:9px; padding:11px 12px;
+    font-size:12px; font-weight:bold;
+}
+.result-avatar {
+    width:34px;height:34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#e8c9ed,#f3c3d4);font-size:18px;
+}
+.result-muted {font-size:10px;color:#888;font-weight:normal;margin-top:2px;}
+.result-photo {
+    min-height:175px; padding:18px 15px;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; background:linear-gradient(135deg,#f0dce9,#ded8f1);
+}
+.result-photo .big {font-size:48px;margin-bottom:8px;}
+.result-photo p {font-size:12px;color:#66566d;line-height:1.5;}
+.result-copy {padding:13px 14px;font-size:13px;line-height:1.55;}
+.result-copy strong {display:block;color:#68477a;margin-bottom:5px;font-size:14px;}
+.social-line {display:flex;gap:12px;padding:9px 13px;font-size:20px;border-top:1px solid #f1edf2;}
+.social-count {padding:0 13px 9px;font-size:11px;font-weight:bold;}
+.comment-row {
+    display:flex;gap:8px;align-items:flex-start;padding:9px 12px;
+    border-top:1px solid #f3f0f3;font-size:12px;line-height:1.45;
+}
+.comment-avatar {
+    flex:0 0 27px;height:27px;border-radius:50%;background:#eee4f2;
+    display:flex;align-items:center;justify-content:center;font-size:14px;
+}
+.comment-row b {font-size:11px;}
+.comment-row p {font-size:12px;color:#514a55;margin-top:2px;}
+.comment-heart {margin-left:auto;color:#b36b8d;}
+.impact-box {
+    background:#fff;border:1px solid #eee;border-radius:14px;
+    padding:14px;margin:14px 0;
+}
+.impact-box h3 {font-size:13px;color:#68477a;margin-bottom:10px;}
+.impact-item {
+    display:flex;gap:9px;align-items:center;padding:9px 0;
+    border-top:1px solid #f1edf2;font-size:12px;color:#514a55;
+}
+.impact-item:first-of-type {border-top:0;}
+.impact-dot {
+    width:29px;height:29px;border-radius:50%;background:#f5edf7;
+    display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 29px;
+}
+.real-scene {
+    min-height:150px;border-radius:14px;padding:15px;
+    display:flex;align-items:center;justify-content:center;gap:13px;
+    background:linear-gradient(135deg,#eee7f5,#f7e7ed);margin:12px 0;
+}
+.real-scene .person {font-size:62px;}
+.real-scene .scene-text {font-size:12px;line-height:1.5;color:#5c5064;max-width:180px;}
+.share-flow {display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:15px;}
+.share-phone {
+    background:white;border:1px solid #e8e0eb;border-radius:10px;
+    padding:10px 8px;text-align:center;font-size:11px;min-width:68px;
+    box-shadow:0 2px 5px rgba(30,20,40,.05);
+}
+.share-phone span {display:block;font-size:22px;margin-bottom:4px;}
+.arrow {color:#9b7aa9;font-size:18px;}
+.result-button {
+    width:100%;border:0;border-radius:25px;padding:13px 16px;
+    background:#865ca0;color:white;font-size:13px;font-weight:bold;
+    cursor:pointer;margin-top:8px;
+}
+.result-step {text-align:center;color:#9987a2;font-size:10px;margin-top:10px;}
+.closing-page {
+    min-height:750px;padding:35px 25px;
+    background:linear-gradient(150deg,#f8d9ed,#d9c8f4,#fce8ef);
+    display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+}
+.closing-page.active {display:flex;}
+.closing-page .closing-icon {font-size:60px;margin-bottom:22px;}
+.closing-page h2 {font-size:29px;line-height:1.3;color:#67427d;margin-bottom:16px;}
+.closing-page p {font-size:14px;line-height:1.7;color:#705b7b;margin-bottom:25px;}
+.closing-quote {
+    background:rgba(255,255,255,.65);border-radius:15px;padding:17px;
+    color:#704a84;font-size:14px;line-height:1.6;font-weight:bold;margin-bottom:28px;
+}
+@media(max-width:600px) {
+    .result-page {min-height:100vh;padding:18px 13px 25px;}
+    .result-photo {min-height:155px;}
+    .closing-page {min-height:100vh;}
+}
+
+
+/* VERSION 1.4: CONSISTENT, MORE REALISTIC SOCIAL-MEDIA RESULTS */
+.result-page {background:#f5f5f5;}
+.result-card {border-radius:10px;box-shadow:none;border:1px solid #e7e7e7;}
+.result-user {padding:12px 13px;}
+.result-avatar {background:#e9e9e9;color:#555;font-size:14px;font-weight:700;}
+.result-photo, .result-visual-panel {background:#f1f1f1;border-radius:0;min-height:0;padding:14px 13px;text-align:left;}
+.ig-preview {background:#fff;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:12px 13px;}
+.ig-preview-head {display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;margin-bottom:10px;}
+.ig-mini-avatar {width:27px;height:27px;border-radius:50%;background:#e5e5e5;display:flex;align-items:center;justify-content:center;font-size:10px;color:#555;font-weight:700;flex:0 0 27px;}
+.ig-preview-photo {height:132px;background:linear-gradient(135deg,#d8d8d8,#eeeeee);display:flex;align-items:center;justify-content:center;color:#777;font-size:12px;text-align:center;padding:10px;}
+.ig-actions {padding:8px 0 4px;font-size:18px;letter-spacing:5px;color:#333;}
+.ig-likes {font-size:11px;font-weight:700;margin:1px 0 5px;}
+.ig-caption {font-size:11px;line-height:1.5;color:#333;}
+.ig-caption b {font-weight:700;}
+.ig-comment {display:flex;gap:7px;padding:8px 0;border-top:1px solid #f0f0f0;font-size:11px;line-height:1.45;color:#333;}
+.ig-comment .ig-mini-avatar {width:24px;height:24px;flex-basis:24px;font-size:9px;}
+.ig-comment-text {flex:1;}
+.ig-comment small {display:block;color:#999;font-size:9px;margin-top:3px;}
+.ig-heart {color:#999;font-size:12px;}
+.ig-notice {margin:10px 13px;padding:9px 10px;background:#f7f7f7;border-left:3px solid #aaa;color:#555;font-size:10px;line-height:1.45;}
+.activity-card {padding:12px 13px;background:#fff;border-top:1px solid #eee;font-size:11px;line-height:1.5;}
+.activity-row {display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #f1f1f1;}
+.activity-row:last-child {border-bottom:0;}
+.activity-bubble {width:31px;height:31px;border-radius:50%;background:#f0edf2;display:flex;align-items:center;justify-content:center;color:#735b7e;font-size:13px;flex:0 0 31px;}
+.activity-row span:last-child {color:#777;}
+.dm-preview {margin:10px 13px;background:#f7f7f7;border-radius:12px;padding:10px;font-size:11px;line-height:1.5;}
+.dm-label {font-size:9px;color:#999;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.dm-bubble {display:inline-block;background:#e8e8e8;border-radius:12px;padding:7px 10px;margin:3px 0;max-width:90%;}
+.dm-bubble.sent {display:block;margin-left:auto;background:#e8dff0;color:#4f4058;width:fit-content;}
+.report-status {margin:12px 13px;padding:12px;border:1px solid #e5e5e5;border-radius:9px;display:flex;gap:10px;align-items:center;font-size:11px;line-height:1.45;background:#fff;}
+.report-check {width:30px;height:30px;border-radius:50%;background:#e8f2ea;color:#3d8050;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:16px;flex:0 0 30px;}
+.result-copy {padding:12px 14px 13px;}
+.result-copy strong {color:#4e4e4e;}
+.impact-box {border-radius:10px;box-shadow:none;}
+.impact-box h3 {color:#555;letter-spacing:.3px;}
+.impact-dot {background:#f0edf1;}
+.result-step {display:none;}
+@media(max-width:600px) {
+  .result-page {padding:15px 11px 24px;}
+  .ig-preview-photo {height:118px;}
+}
+
+
+/* VERSION 1.5: VISUAL IMPACTS + SHORT COPY */
+.impact-box {
+    margin: 12px 0 14px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 11px;
+}
+.impact-box h3 {
+    margin: 0 0 10px;
+    font-size: 11px;
+    letter-spacing: .45px;
+    color: #555;
+}
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+.impact-tile {
+    min-height: 104px;
+    padding: 10px;
+    border: 1px solid #ededed;
+    border-radius: 9px;
+    background: #fafafa;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.impact-tile.wide { grid-column: 1 / -1; min-height: 86px; }
+.impact-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #444;
+    margin-top: 6px;
+}
+.impact-sub {
+    font-size: 9px;
+    color: #888;
+    margin-top: 3px;
+    line-height: 1.35;
+}
+.impact-graphic {
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #666;
+}
+.impact-emoji { font-size: 27px; line-height: 1; }
+.impact-stat { font-size: 19px; font-weight: 700; color: #555; }
+.impact-stat small { font-size: 9px; font-weight: 400; color: #888; }
+.impact-bars { display:flex; align-items:flex-end; gap:4px; height:32px; flex:1; }
+.impact-bars i { display:block; flex:1; border-radius:3px 3px 0 0; background:#cfc5d5; }
+.impact-bars i:nth-child(1){height:35%}
+.impact-bars i:nth-child(2){height:55%}
+.impact-bars i:nth-child(3){height:75%}
+.impact-bars i:nth-child(4){height:100%;background:#9e87aa}
+.impact-avatars {display:flex;align-items:center}
+.impact-avatars span {
+    width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    margin-right:-5px;border:2px solid #fafafa;background:#e8e3eb;font-size:10px;
+}
+.impact-bubbles {display:flex;flex-direction:column;gap:4px;width:100%}
+.impact-bubbles i {height:12px;border-radius:8px;background:#e8e8e8;display:block;width:82%}
+.impact-bubbles i:nth-child(2){width:65%;margin-left:auto;background:#e9e1ee}
+.impact-bubbles i:nth-child(3){width:74%}
+.impact-network {display:flex;align-items:center;justify-content:space-around;width:100%;position:relative}
+.impact-network:before {content:"";position:absolute;left:20%;right:20%;height:2px;background:#d8d0dc;top:50%}
+.impact-network span {z-index:1;width:27px;height:27px;border-radius:50%;background:#e9e3ed;display:flex;align-items:center;justify-content:center;font-size:12px;border:2px solid #fafafa}
+.impact-status {font-size:10px;padding:5px 8px;border-radius:6px;background:#eee9f1;color:#62556a}
+.impact-status.good {background:#eaf2eb;color:#4f7858}
+.impact-note {font-size:10px;color:#777;line-height:1.4;margin-top:9px}
+.result-copy {padding:10px 13px 11px}
+.result-copy strong {font-size:12px;margin-bottom:4px}
+#resultText {font-size:11px;line-height:1.45;color:#666}
+@media(max-width:600px) {
+    .impact-box {padding:10px}
+    .impact-tile {min-height:96px;padding:8px}
+}
+
+
+/* VERSION 1.6: SOCIAL UI + ORIGINAL CSS CHARACTER ILLUSTRATIONS */
+.impact-box {padding:10px;background:#fff;border:1px solid #e9e9e9;border-radius:12px;}
+.impact-box h3 {font-size:10px;letter-spacing:1px;color:#777;margin:0 0 8px;}
+.impact-visual {overflow:hidden;border:1px solid #ededed;border-radius:11px;background:#fff;}
+.scene-stage {height:158px;position:relative;overflow:hidden;background:#f1edf4;display:flex;align-items:flex-end;justify-content:center;gap:22px;padding:12px 16px;}
+.scene-stage:before,.scene-stage:after {content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.5);}
+.scene-stage:before {width:130px;height:130px;left:-34px;top:-54px;}
+.scene-stage:after {width:100px;height:100px;right:-22px;bottom:-50px;}
+.scene-person {position:relative;width:58px;height:112px;z-index:2;flex:0 0 58px;}
+.person-head {position:absolute;top:8px;left:13px;width:34px;height:36px;border-radius:48% 48% 44% 44%;background:#d9a98d;display:block;z-index:2;}
+.person-head:before {content:"";position:absolute;top:-5px;left:-1px;width:36px;height:17px;border-radius:20px 20px 8px 8px;background:#4d4146;}
+.person-head:after {content:"••";position:absolute;top:15px;left:10px;font-size:10px;letter-spacing:4px;color:#4d4146;}
+.person-body {position:absolute;bottom:0;left:4px;width:52px;height:67px;border-radius:22px 22px 7px 7px;background:#8c789c;display:block;}
+.friend-person .person-head {background:#e2b79a;}
+.friend-person .person-head:before {background:#5c4b43;}
+.friend-person .person-body {background:#8da8a0;}
+.person-small {transform:scale(.7);transform-origin:bottom center;margin-left:8px;}
+.scene-caption {padding:9px 11px 10px;display:flex;flex-direction:column;gap:3px;}
+.scene-caption b {font-size:11px;color:#444;}
+.scene-caption span {font-size:9px;line-height:1.4;color:#888;}
+.like-stage {background:linear-gradient(135deg,#f1e9f4,#eeeaf0);align-items:center;}
+.mini-post {width:126px;background:#fff;border:1px solid #e4e0e5;border-radius:8px;padding:7px;z-index:2;box-shadow:0 3px 9px rgba(0,0,0,.06);}
+.mini-post-head {display:flex;align-items:center;gap:5px;height:12px;}
+.mini-post-head i {width:12px;height:12px;border-radius:50%;background:#c9b8d2;}
+.mini-post-head span {width:55px;height:4px;border-radius:4px;background:#d7d2d9;}
+.mini-post-head b {margin-left:auto;font-size:8px;color:#999;}
+.mini-post-image {height:62px;margin:6px 0;background:linear-gradient(135deg,#e9dce9,#d9d7e7);border-radius:3px;position:relative;}
+.mini-post-image:after {content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#c7b0c6;left:48px;top:10px;box-shadow:0 24px 0 7px #a99caf;}
+.mini-post-foot {font-size:8px;color:#777;}
+.scene-pop {position:absolute;top:20px;right:25px;background:#fff;padding:6px 10px;border-radius:14px;font-size:10px;font-weight:bold;color:#a45d78;box-shadow:0 2px 8px #0001;z-index:3;}
+.support-stage,.report-stage {background:linear-gradient(135deg,#f0eaf3,#e6eee9);gap:28px;}
+.scene-chat-bubble {position:absolute;top:17px;left:50%;transform:translateX(-50%);background:#fff;border-radius:12px 12px 12px 3px;padding:7px 10px;font-size:9px;color:#5b5360;box-shadow:0 2px 7px #0001;z-index:3;white-space:nowrap;}
+.scene-heart {position:absolute;right:calc(50% - 65px);top:48px;color:#c97891;font-size:22px;z-index:4;}
+.hurt-stage {background:linear-gradient(135deg,#eee8ed,#e4e0e7);gap:32px;}
+.scene-phone {width:76px;height:126px;border:4px solid #59545e;border-radius:13px;background:#fff;z-index:2;padding:18px 6px 7px;box-shadow:0 4px 9px #0002;align-self:center;}
+.phone-speaker {position:absolute;width:20px;height:3px;border-radius:3px;background:#777;top:9px;left:28px;}
+.phone-alert {font-size:7px;color:#9c6379;background:#f8eaf0;padding:5px 3px;border-radius:4px;margin-bottom:7px;}
+.phone-line {height:5px;border-radius:4px;background:#ded9e1;margin:5px 0;width:100%;}
+.phone-line.short {width:65%;}
+.lonely-person {transform:scale(.94);}
+.scene-thought {position:absolute;top:20px;right:35px;width:32px;height:26px;border-radius:50%;background:#fff;color:#9b879f;text-align:center;padding-top:5px;font-weight:bold;z-index:3;}
+.spread-stage {background:#f0edf3;display:block;}
+.share-node {position:absolute;width:54px;height:48px;border:1px solid #e2dce6;background:#fff;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;z-index:2;box-shadow:0 2px 5px #0000000b;}
+.share-node span {font-size:8px;color:#777;}
+.node-phone {width:12px;height:19px;border:2px solid #9b8ca2;border-radius:3px;display:block;}
+.node-group {width:22px;height:13px;border-radius:10px 10px 3px 3px;background:#c8bdcf;display:block;position:relative;}
+.node-group:before,.node-group:after {content:"";position:absolute;top:-8px;width:8px;height:8px;border-radius:50%;background:#b5a7bd;}
+.node-group:before {left:1px}.node-group:after {right:1px}
+.main-node {left:calc(50% - 27px);top:10px;}
+.node-left {left:16%;bottom:9px}.node-right {right:16%;bottom:9px}.node-bottom {left:calc(50% - 27px);bottom:5px;transform:translateY(5px) scale(.8);}
+.share-link {position:absolute;height:2px;background:#b7a9be;transform-origin:left center;z-index:1;}
+.link-one {width:82px;left:calc(50% - 6px);top:56px;transform:rotate(145deg);}
+.link-two {width:82px;left:calc(50% + 6px);top:56px;transform:rotate(35deg);}
+.alone-stage {background:linear-gradient(135deg,#efebf0,#e9e6ec);gap:52px;}
+.faded-person {position:relative;width:58px;height:112px;opacity:.28;filter:grayscale(1);z-index:2;}
+.empty-chat {position:absolute;top:16px;left:50%;transform:translateX(-50%);background:#fff;border:1px dashed #c9c1ce;border-radius:12px;padding:7px 10px;font-size:8px;color:#8c8290;white-space:nowrap;z-index:3;}
+.scene-shield {position:absolute;top:14px;left:calc(50% - 14px);width:28px;height:32px;background:#dcebe0;color:#548260;clip-path:polygon(50% 0,100% 18%,90% 70%,50% 100%,10% 70%,0 18%);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px;z-index:4;}
+@media(max-width:600px){.scene-stage{height:148px}.scene-caption{padding:8px 10px}.impact-box{margin:10px 0 12px}}
+
 </style>
 </head>
 
@@ -587,410 +857,397 @@ body {
 
 <div class="phone">
 
-<!-- WELCOME PAGE -->
-<section id="home" class="page home active">
-    <div class="home-content">
-        <div class="home-label">KEMPEN KESEDARAN DIGITAL</div>
-        <div class="home-icon">📱</div>
+    <!-- WELCOME PAGE -->
+    <section id="home" class="page home active">
+        <div class="welcome-label">KEMPEN KESEDARAN DIGITAL</div>
+
         <h1>JEJAK<br>DIGITAL ANDA</h1>
-        <h2>Adakah tindakan anda menyumbang kepada buli siber?</h2>
 
-        <p class="home-description">
-            Setiap tindakan di media sosial membawa kesan.
-            Mari lihat bagaimana pilihan kecil anda boleh
-            mempengaruhi orang lain.
-        </p>
+        <p>Adakah tindakan anda menyumbang kepada buli siber?</p>
 
-        <div class="home-highlight">
-            SETIAP KLIK ADA KESAN.
-            <br>Fikir sebelum bertindak.
-        </div>
+        <div class="main-message">SETIAP KLIK ADA KESAN</div>
+        <div class="sub-message">Fikir sebelum bertindak.</div>
 
-        <button class="main-btn" onclick="startExperience()">
+        <button class="start-btn" onclick="startExperience()">
             MULA SEKARANG
         </button>
-    </div>
-</section>
+    </section>
 
 
-<!-- INSTAGRAM FEED -->
-<section id="feed" class="page">
+    <!-- INSTAGRAM FEED -->
+    <section id="feed" class="page">
 
-    <div class="topbar">
-        <div class="logo">Instagram</div>
-        <div class="top-icons">
+        <div class="topbar">
+            <div class="logo">Instagram</div>
+            <div class="top-icons">♡　✉</div>
+        </div>
+
+        <div class="stories">
+            <div class="story">
+                <div class="story-circle">
+                    <div class="story-inner">👤</div>
+                </div>
+                Your story
+            </div>
+
+            <div class="story">
+                <div class="story-circle">
+                    <div class="story-inner">😊</div>
+                </div>
+                friend_01
+            </div>
+
+            <div class="story">
+                <div class="story-circle">
+                    <div class="story-inner">🌸</div>
+                </div>
+                friend_02
+            </div>
+
+            <div class="story">
+                <div class="story-circle">
+                    <div class="story-inner">⭐</div>
+                </div>
+                friend_03
+            </div>
+
+            <div class="story">
+                <div class="story-circle">
+                    <div class="story-inner">🦋</div>
+                </div>
+                friend_04
+            </div>
+        </div>
+
+        <div class="post-user">
+            <div class="avatar">👤</div>
+            <div>
+                <div class="username">classmate_01</div>
+                <div class="location">Kampus</div>
+            </div>
+            <div class="more">•••</div>
+        </div>
+
+        <div class="post-image">
+            <div class="photo-emoji">📸</div>
+            <div class="photo-label">Gambar rakan sekelas</div>
+        </div>
+
+        <div class="post-actions">
             <span>♡</span>
-            <span>✉</span>
-        </div>
-    </div>
-
-    <div class="stories">
-        <div class="story">
-            <div class="story-circle"><div class="story-inner">👩🏻</div></div>
-            Your story
-        </div>
-        <div class="story">
-            <div class="story-circle"><div class="story-inner">👦🏻</div></div>
-            daniel_01
-        </div>
-        <div class="story">
-            <div class="story-circle"><div class="story-inner">👩🏻</div></div>
-            amira_02
-        </div>
-        <div class="story">
-            <div class="story-circle"><div class="story-inner">👨🏻</div></div>
-            faris_03
-        </div>
-        <div class="story">
-            <div class="story-circle"><div class="story-inner">👩🏼</div></div>
-            lina_04
-        </div>
-    </div>
-
-    <div class="post-header">
-        <div class="avatar">👧🏻</div>
-        <div>
-            <div class="post-user">classmate_01</div>
-            <div class="post-location">Kuala Lumpur</div>
-        </div>
-        <div class="more">•••</div>
-    </div>
-
-    <div class="post-image">
-        <div class="photo-card">
-            <div class="person">🧍🏻‍♀️</div>
-            <span>PHOTO POST</span>
-        </div>
-        <div class="photo-warning">⚠️ Tanpa izin</div>
-    </div>
-
-    <div class="post-actions">
-        <span>♡</span>
-        <span>♧</span>
-        <span>➤</span>
-        <span style="margin-left:auto;">♧</span>
-    </div>
-
-    <div class="likes">Disukai oleh daniel_01 dan 24 orang lain</div>
-
-    <div class="caption">
-        <b>classmate_01</b> Lihatlah gambar dia 😂
-        Memang memalukan!
-    </div>
-
-    <div class="comments">
-        <div><b>daniel_01</b> Hahaha 😂</div>
-        <div><b>amira_02</b> Memang lawak!</div>
-    </div>
-
-    <div class="notice">
-        ⚠️ Gambar dimuat naik tanpa izin pemilik.
-    </div>
-
-    <div class="choice-section">
-        <div class="choice-title">
-            APAKAH TINDAKAN ANDA?
+            <span>♧</span>
+            <span>➤</span>
+            <span style="margin-left:auto;">♧</span>
         </div>
 
-        <div class="choice-grid">
-            <button class="choice-btn" onclick="choose('like')">
-                ❤️ Suka (Like)
+        <div class="post-caption">
+            <strong>classmate_01</strong>
+            Lihatlah gambar dia 😂 Memang memalukan!
+        </div>
+
+        <div class="comments">
+            <div><strong>friend_02</strong> Hahaha 😂</div>
+            <div><strong>friend_03</strong> Memang lawak!</div>
+        </div>
+
+        <div class="notice">
+            ⚠️ Gambar dimuat naik tanpa izin.
+        </div>
+
+        <div class="question-heading">
+            <h2>Apakah tindakan anda?</h2>
+            <p>Pilih satu tindakan yang akan anda lakukan.</p>
+        </div>
+
+        <div class="choice-list">
+
+            <button class="choice" onclick="choose('like')">
+                <span class="emoji">❤️</span>
+                <strong>Suka (Like)</strong>
+                <small>Menyukai hantaran</small>
             </button>
 
-            <button class="choice-btn" onclick="choose('positive')">
-                💬 Komen positif
+            <button class="choice" onclick="choose('positive')">
+                <span class="emoji">💬</span>
+                <strong>Komen positif</strong>
+                <small>Memberi sokongan kepada mangsa</small>
             </button>
 
-            <button class="choice-btn" onclick="choose('negative')">
-                💬 Komen negatif
+            <button class="choice" onclick="choose('negative')">
+                <span class="emoji">😡</span>
+                <strong>Komen negatif</strong>
+                <small>Mengejek atau menghina mangsa</small>
             </button>
 
-            <button class="choice-btn" onclick="choose('share')">
-                ➤ Kongsi (Share)
+            <button class="choice" onclick="choose('share')">
+                <span class="emoji">📤</span>
+                <strong>Kongsi (Share)</strong>
+                <small>Menyebarkan hantaran</small>
             </button>
 
-            <button class="choice-btn" onclick="choose('ignore')">
-                👀 Abaikan (Ignore)
+            <button class="choice" onclick="choose('ignore')">
+                <span class="emoji">🙈</span>
+                <strong>Abaikan (Ignore)</strong>
+                <small>Mengabaikan hantaran</small>
             </button>
 
-            <button class="choice-btn" onclick="choose('report')">
-                🛡️ Laporkan & Sokong
+            <button class="choice" onclick="choose('report')">
+                <span class="emoji">🛡️</span>
+                <strong>Laporkan & Sokong</strong>
+                <small>Melapor dan membantu mangsa</small>
             </button>
+
         </div>
-    </div>
-
-    <div class="bottom-nav">
-        <span>⌂</span>
-        <span>⌕</span>
-        <span>＋</span>
-        <span>♡</span>
-        <span>👤</span>
-    </div>
-</section>
+    </section>
 
 
-<!-- RESULT PAGE -->
-<section id="result" class="page result-page">
+    <!-- RESULT PAGE: VERSION 1.4 -->
+    <section id="result" class="page result-page">
+        <div class="result-top">
+            <span onclick="go('feed')" style="cursor:pointer;">‹ Kembali</span>
+            <strong>KESAN TINDAKAN</strong>
+            <span>•••</span>
+        </div>
 
-    <div class="result-heading">
-        <div class="small-label">JEJAK DIGITAL ANDA</div>
-        <h2>KESAN TINDAKAN</h2>
-    </div>
+        <div class="result-card">
+            <div class="result-user">
+                <div class="result-avatar" id="resultAvatar">C</div>
+                <div>
+                    <div id="resultTitle">Tindakan anda</div>
+                    <div class="result-muted">Situasi di media sosial</div>
+                </div>
+            </div>
+            <div id="resultVisual"></div>
+            <div class="result-copy">
+                <strong id="resultHeading">Kesan tindakan</strong>
+                <div id="resultText"></div>
+            </div>
+            <div id="resultSocial"></div>
+        </div>
 
-    <div class="result-action">
-        <h3 id="actionTitle"></h3>
-        <p id="actionDescription"></p>
-    </div>
+        <div id="impactSection" class="impact-box">
+            <h3>APA KESANNYA?</h3>
+            <div id="impactList"></div>
+        </div>
 
-    <div id="visualPanel" class="visual-panel"></div>
+        <button id="resultNext" class="result-button" onclick="nextResult()">
+            LIHAT PENUTUP
+        </button>
+    </section>
 
-    <div id="consequence" class="consequence"></div>
-
-    <div id="impactSection">
-        <div class="impact-title">KESAN TERHADAP MANGSA</div>
-        <ul id="impactList" class="impact-list"></ul>
-    </div>
-
-    <button id="nextButton" class="next-btn" onclick="nextResult()">
-        TERUSKAN
-    </button>
-
-    <div id="stepIndicator" class="step-indicator"></div>
-</section>
-
-
-<!-- CLOSING PAGE -->
-<section id="closing" class="page closing">
-    <div class="closing-content">
+    <!-- CLOSING PAGE -->
+    <section id="closing" class="page closing-page">
         <div class="closing-icon">💜</div>
-
-        <h1>SETIAP KLIK<br>ADA KESAN.</h1>
-
+        <h2>SETIAP KLIK<br>ADA KESAN.</h2>
         <p>
-            Fikir sebelum bertindak.
-            Kata-kata dan tindakan kita boleh
-            menyakiti atau membantu orang lain.
+            Fikir sebelum bertindak. Kata-kata dan tindakan kita
+            boleh menyakiti atau membantu orang lain.
         </p>
-
         <div class="closing-quote">
-            Jadilah sebahagian daripada penyelesaian,
+            Jadilah sebahagian daripada penyelesaian,<br>
             bukan masalah.
         </div>
-
-        <button class="main-btn" onclick="restartExperience()">
+        <button class="start-btn" onclick="restart()">
             CUBA LAGI
         </button>
+    </section>
+
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bottom-nav" id="bottomNav" style="display:none;">
+        <button class="nav-item" onclick="go('feed')" aria-label="Home">⌂</button>
+        <button class="nav-item" onclick="go('reflection')" aria-label="Reflection">♡</button>
+        <button class="nav-item" onclick="restart()" aria-label="Restart">⟳</button>
     </div>
-</section>
 
 </div>
 
 
 <script>
-const results = {
-
-    like: {
-        title: "❤️ Suka (Like)",
-        description: "Menyukai hantaran yang memalukan",
-        type: "negative",
-        visual: `
-            <div class="visual-emoji">❤️ ➜ ❤️❤️ ➜ ❤️❤️❤️</div>
-            <div class="visual-caption">
-                Semakin banyak tanda suka, semakin ramai tertarik melihat hantaran
-            </div>
-        `,
-        consequence:
-            "Hantaran yang memalukan mendapat lebih banyak perhatian.",
-        impacts: [
-            ["😔", "Rasa malu"],
-            ["👀", "Lebih ramai melihat gambar"],
-            ["💔", "Tekanan emosi meningkat"]
-        ]
-    },
-
-    positive: {
-        title: "💬 Komen positif",
-        description: "Memberi sokongan kepada mangsa",
-        type: "positive",
-        visual: `
-            <div class="comment-bubbles">
-                <div class="bubble">Jangan risau, kami ada bersama kamu ❤️</div>
-                <div class="bubble">Abaikan komen negatif. Kamu tidak keseorangan!</div>
-                <div class="bubble">Kami sokong kamu! 💜</div>
-            </div>
-        `,
-        consequence:
-            "Mangsa menerima sokongan dan dorongan daripada orang lain.",
-        impacts: [
-            ["😊", "Berasa dihargai"],
-            ["🤝", "Tidak keseorangan"],
-            ["💪", "Lebih yakin mendapatkan bantuan"]
-        ]
-    },
-
-    negative: {
-        title: "💬 Komen negatif",
-        description: "Mengejek atau menghina mangsa",
-        type: "negative",
-        visual: `
-            <div class="comment-bubbles">
-                <div class="bubble">Memang memalukan 😂</div>
-                <div class="bubble">Kenapa muka macam tu?</div>
-                <div class="bubble">Semua orang tengok dia!</div>
-            </div>
-        `,
-        consequence:
-            "Kata-kata negatif boleh tersebar dan dibaca oleh ramai orang.",
-        impacts: [
-            ["😢", "Berasa malu dan sedih"],
-            ["💔", "Hilang keyakinan diri"],
-            ["🌧️", "Mengalami tekanan emosi"]
-        ]
-    },
-
-    share: {
-        title: "➤ Kongsi (Share)",
-        description: "Menyebarkan hantaran tanpa izin",
-        type: "negative",
-        visual: `
-            <div class="visual-emoji">📱 ➜ 📱📱 ➜ 📱📱📱</div>
-            <div class="visual-caption">
-                Satu perkongsian boleh tersebar kepada ramai orang
-            </div>
-        `,
-        consequence:
-            "Gambar peribadi tersebar kepada lebih ramai orang tanpa kebenaran.",
-        impacts: [
-            ["🔒", "Privasi terjejas"],
-            ["😟", "Rasa malu dan takut"],
-            ["📲", "Sukar mengawal penyebaran gambar"]
-        ]
-    },
-
-    ignore: {
-        title: "👀 Abaikan (Ignore)",
-        description: "Tidak mengambil tindakan apabila melihat buli siber",
-        type: "neutral",
-        visual: `
-            <div class="visual-emoji">🧍🏻‍♀️　　👥</div>
-            <div class="visual-caption">
-                Mangsa bersendirian, orang lain tidak tampil membantu
-            </div>
-        `,
-        consequence:
-            "Apabila tiada siapa membantu, mangsa mungkin terus menghadapi situasi ini sendirian.",
-        impacts: [
-            ["😔", "Berasa keseorangan"],
-            ["💭", "Merasakan tiada siapa peduli"],
-            ["🤐", "Takut untuk meminta bantuan"]
-        ]
-    },
-
-    report: {
-        title: "🛡️ Laporkan & Sokong",
-        description: "Melaporkan kandungan dan membantu mangsa",
-        type: "positive",
-        visual: `
-            <div class="visual-emoji">🛡️ 💜 🤝</div>
-            <div class="visual-caption">
-                Laporkan kandungan dan berikan sokongan kepada mangsa
-            </div>
-        `,
-        consequence:
-            "Kandungan boleh disemak dan mangsa mendapat sokongan.",
-        impacts: [
-            ["🤝", "Mendapat bantuan"],
-            ["🛡️", "Berasa lebih selamat"],
-            ["💜", "Tidak menghadapi masalah bersendirian"]
-        ]
-    }
-};
-
-let currentChoice = "";
-let negativeStep = 1;
-
-function go(pageId) {
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
+/* PAGE NAVIGATION */
+function go(id) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
     });
 
-    document.getElementById(pageId).classList.add("active");
+    const target = document.getElementById(id);
+    if (target) target.classList.add('active');
+
+    const nav = document.getElementById('bottomNav');
+    if (nav) nav.style.display = id === 'feed' ? 'flex' : 'none';
 
     window.scrollTo(0, 0);
 }
 
+/* START ACTIVITY */
 function startExperience() {
-    go("feed");
+    go('feed');
 }
 
-function choose(choice) {
-    currentChoice = choice;
-    negativeStep = 1;
-    showResult();
-    go("result");
+/* RESULT CONTENT: EACH ACTION HAS ONE COMPLETE RESULT SCREEN */
+const results = {
+    like: {
+        title: 'Anda Menyukai Hantaran', avatar: 'C',
+        visual: `
+          <div class="ig-preview">
+            <div class="ig-preview-head"><div class="ig-mini-avatar">C</div><span>classmate_01</span><span style="margin-left:auto;color:#999;">•••</span></div>
+            <div class="ig-preview-photo">Gambar rakan sekelas · tanpa izin</div>
+            <div class="ig-actions">♥　◯　➤</div>
+            <div class="ig-likes">26 suka</div>
+            <div class="ig-caption"><b>classmate_01</b> Lihatlah gambar dia 😂</div>
+          </div>
+          <div class="activity-card"><div class="activity-row"><div class="activity-bubble">♥</div><div><b>you menyukai hantaran ini</b><br><span>Interaksi bertambah</span></div></div></div>`,
+        text: 'Satu like boleh menarik lebih banyak perhatian.',
+        impact: `
+          <div class="impact-visual">
+            <div class="scene-stage like-stage">
+              <div class="mini-post"><div class="mini-post-head"><i></i><span></span><b>•••</b></div><div class="mini-post-image"></div><div class="mini-post-foot">♥　26 suka</div></div>
+              <div class="scene-person person-small"><i class="person-head"></i><i class="person-body"></i></div>
+              <div class="scene-pop">+ likes</div>
+            </div>
+            <div class="scene-caption"><b>Interaksi meningkat</b><span>Hantaran semakin mendapat perhatian</span></div>
+          </div>`
+    },
+    positive: {
+        title: 'Anda Memberi Komen Positif', avatar: 'C',
+        visual: `
+          <div class="ig-preview">
+            <div class="ig-preview-head"><div class="ig-mini-avatar">C</div><span>classmate_01</span></div>
+            <div class="ig-comment"><div class="ig-mini-avatar">Y</div><div class="ig-comment-text"><b>you</b> Hormati privasi dia. ❤️<small>Baru sahaja · Balas</small></div><span class="ig-heart">♡</span></div>
+            <div class="ig-comment"><div class="ig-mini-avatar">F2</div><div class="ig-comment-text"><b>friend_02</b> Jangan sebarkan gambar ini.<small>1 minit · Balas</small></div><span class="ig-heart">♡</span></div>
+          </div>
+          <div class="dm-preview"><div class="dm-label">Mesej peribadi</div><div class="dm-bubble sent">Awak okay?</div><div class="dm-bubble">Terima kasih. ❤️</div></div>`,
+        text: 'Sokongan kecil boleh membuatkan mangsa rasa dihargai.',
+        impact: `
+          <div class="impact-visual">
+            <div class="scene-stage support-stage">
+              <div class="scene-person"><i class="person-head"></i><i class="person-body"></i></div>
+              <div class="scene-person friend-person"><i class="person-head"></i><i class="person-body"></i></div>
+              <div class="scene-chat-bubble">Awak okay?</div>
+              <div class="scene-heart">♥</div>
+            </div>
+            <div class="scene-caption"><b>Mangsa mendapat sokongan</b><span>Rakan menunjukkan bahawa dia tidak keseorangan</span></div>
+          </div>`
+    },
+    negative: {
+        title: 'Anda Meninggalkan Komen Negatif', avatar: 'C',
+        visual: `
+          <div class="ig-preview">
+            <div class="ig-preview-head"><div class="ig-mini-avatar">C</div><span>classmate_01</span></div>
+            <div class="ig-comment"><div class="ig-mini-avatar">Y</div><div class="ig-comment-text"><b>you</b> Memang memalukan! 😂<small>Baru sahaja · Balas</small></div><span class="ig-heart">♡</span></div>
+            <div class="ig-comment"><div class="ig-mini-avatar">U1</div><div class="ig-comment-text"><b>user_01</b> Hahaha, semua tengok!<small>2 minit · Balas</small></div><span class="ig-heart">♡</span></div>
+            <div class="ig-comment"><div class="ig-mini-avatar">U2</div><div class="ig-comment-text"><b>user_02</b> Padam gambar ni.<small>3 minit · Balas</small></div><span class="ig-heart">♡</span></div>
+          </div>
+          <div class="dm-preview"><div class="dm-label">Mesej peribadi · classmate_01</div><div class="dm-bubble">Saya malu nak datang kelas…</div></div>`,
+        text: 'Komen menghina boleh melukakan emosi mangsa.',
+        impact: `
+          <div class="impact-visual">
+            <div class="scene-stage hurt-stage">
+              <div class="scene-phone"><div class="phone-speaker"></div><div class="phone-alert">3 komen baharu</div><div class="phone-line"></div><div class="phone-line short"></div><div class="phone-line"></div></div>
+              <div class="scene-person lonely-person"><i class="person-head"></i><i class="person-body"></i></div>
+              <div class="scene-thought">…</div>
+            </div>
+            <div class="scene-caption"><b>Emosi terjejas</b><span>Mangsa mungkin berasa malu atau takut</span></div>
+          </div>`
+    },
+    share: {
+        title: 'Anda Berkongsi Hantaran', avatar: 'C',
+        visual: `
+          <div class="ig-preview">
+            <div class="ig-preview-head"><div class="ig-mini-avatar">C</div><span>classmate_01</span></div>
+            <div class="ig-preview-photo">Gambar rakan sekelas · dikongsi</div>
+          </div>
+          <div class="dm-preview"><div class="dm-label">Group chat · 8 ahli</div><div class="dm-bubble sent">Tengok gambar ni 😂</div><div class="dm-bubble">Aku hantar ke group lain.</div><div class="dm-label">Group chat · 16 ahli</div></div>`,
+        text: 'Gambar boleh tersebar ke kumpulan lain.',
+        impact: `
+          <div class="impact-visual">
+            <div class="scene-stage spread-stage">
+              <div class="share-node main-node"><i class="node-phone"></i><span>Anda</span></div>
+              <div class="share-link link-one"></div><div class="share-link link-two"></div>
+              <div class="share-node node-left"><i class="node-group"></i><span>Group A</span></div>
+              <div class="share-node node-right"><i class="node-group"></i><span>Group B</span></div>
+              <div class="share-node node-bottom"><i class="node-group"></i><span>Group C</span></div>
+            </div>
+            <div class="scene-caption"><b>Privasi terjejas</b><span>Perkongsian boleh tersebar di luar kawalan</span></div>
+          </div>`
+    },
+    ignore: {
+        title: 'Anda Mengabaikan Hantaran', avatar: 'C',
+        visual: `
+          <div class="ig-preview">
+            <div class="ig-preview-head"><div class="ig-mini-avatar">C</div><span>classmate_01</span></div>
+            <div class="ig-preview-photo">Hantaran masih dipaparkan</div>
+            <div class="ig-comment"><div class="ig-mini-avatar">U1</div><div class="ig-comment-text"><b>user_01</b> Memang lawak 😂<small>5 minit · Balas</small></div></div>
+            <div class="ig-comment"><div class="ig-mini-avatar">U2</div><div class="ig-comment-text"><b>user_02</b> Hahaha!<small>6 minit · Balas</small></div></div>
+          </div>
+          <div class="activity-card"><div class="activity-row"><div class="activity-bubble">•</div><div><b>Anda melihat hantaran ini</b><br><span>Tiada tindakan lanjut</span></div></div></div>`,
+        text: 'Mangsa mungkin masih tidak mendapat sokongan.',
+        impact: `
+          <div class="impact-visual">
+            <div class="scene-stage alone-stage">
+              <div class="faded-person"><i class="person-head"></i><i class="person-body"></i></div>
+              <div class="scene-person lonely-person"><i class="person-head"></i><i class="person-body"></i></div>
+              <div class="empty-chat">Tiada mesej sokongan</div>
+            </div>
+            <div class="scene-caption"><b>Tiada sokongan diberikan</b><span>Mengabaikan bukan mengejek, tetapi bantuan masih diperlukan</span></div>
+          </div>`
+    },
+    report: {
+        title: 'Anda Melapor & Menyokong', avatar: 'C',
+        visual: `
+          <div class="report-status"><div class="report-check">✓</div><div><b>Laporan dihantar</b><br><span style="color:#777;">Menunggu semakan platform.</span></div></div>
+          <div class="dm-preview"><div class="dm-label">Mesej peribadi</div><div class="dm-bubble sent">Saya nampak hantaran itu. Awak okay?</div><div class="dm-bubble">Terima kasih sebab bantu. ❤️</div></div>`,
+        text: 'Anda melapor kandungan dan menghubungi mangsa.',
+        impact: `
+          <div class="impact-visual">
+            <div class="scene-stage report-stage">
+              <div class="scene-shield">✓</div>
+              <div class="scene-person"><i class="person-head"></i><i class="person-body"></i></div>
+              <div class="scene-person friend-person"><i class="person-head"></i><i class="person-body"></i></div>
+              <div class="scene-chat-bubble">Saya ada di sini.</div>
+            </div>
+            <div class="scene-caption"><b>Laporkan dan bantu</b><span>Platform menerima laporan; rakan memberi sokongan</span></div>
+          </div>`
+    }
+};
+
+let currentAction = '';
+
+function renderImpacts(markup) {
+    document.getElementById('impactList').innerHTML = markup;
 }
 
 function showResult() {
-    const data = results[currentChoice];
+    const data = results[currentAction];
+    document.getElementById('resultTitle').textContent = data.title;
+    document.getElementById('resultAvatar').textContent = data.avatar;
+    document.getElementById('resultVisual').innerHTML = data.visual;
+    document.getElementById('resultHeading').textContent = 'Apa kesannya?';
+    document.getElementById('resultText').textContent = data.text;
+    document.getElementById('resultSocial').innerHTML = '';
+    document.getElementById('impactSection').querySelector('h3').textContent = 'KESAN';
+    document.getElementById('resultNext').textContent = 'LIHAT PENUTUP';
+    renderImpacts(data.impact);
+}
 
-    document.getElementById("actionTitle").textContent = data.title;
-    document.getElementById("actionDescription").textContent = data.description;
-
-    const visual = document.getElementById("visualPanel");
-    visual.className = "visual-panel " + data.type;
-    visual.innerHTML = data.visual;
-
-    const consequence = document.getElementById("consequence");
-    const impactSection = document.getElementById("impactSection");
-    const nextButton = document.getElementById("nextButton");
-    const indicator = document.getElementById("stepIndicator");
-
-    // Negative comments: show comments first, impacts second
-    if (currentChoice === "negative" && negativeStep === 1) {
-
-        consequence.textContent =
-            "Komen seperti ini boleh melukakan perasaan seseorang.";
-
-        impactSection.style.display = "none";
-        nextButton.textContent = "LIHAT KESAN";
-        indicator.textContent = "LANGKAH 1 DARIPADA 2";
-
-    } else {
-
-        consequence.textContent = data.consequence;
-
-        impactSection.style.display = "block";
-
-        const list = document.getElementById("impactList");
-        list.innerHTML = "";
-
-        data.impacts.forEach(item => {
-            const li = document.createElement("li");
-            li.innerHTML = `<span>${item[0]}</span>${item[1]}`;
-            list.appendChild(li);
-        });
-
-        nextButton.textContent = "TERUSKAN";
-        indicator.textContent = "KESAN TINDAKAN ANDA";
-    }
+function choose(action) {
+    if (!results[action]) return;
+    currentAction = action;
+    showResult();
+    go('result');
 }
 
 function nextResult() {
-    if (currentChoice === "negative" && negativeStep === 1) {
-        negativeStep = 2;
-        showResult();
-        window.scrollTo(0, 0);
-    } else {
-        go("closing");
-    }
+    go('closing');
 }
 
-function restartExperience() {
-    go("feed");
+/* RESTART: RETURN TO FEED, NOT WELCOME */
+function restart() {
+    go('feed');
 }
 
-// Every page load starts at the welcome page
-go("home");
+/* EVERY NEW PAGE LOAD STARTS AT THE WELCOME PAGE */
+go('home');
 </script>
 
 </body>
