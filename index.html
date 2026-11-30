@@ -9,126 +9,131 @@
 <style>
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    margin: 0;
-    padding: 20px 10px;
-    background: #e9e9e9;
-    color: #262626;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #fce4ec, #eadcf8);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #333;
 }
 
 .phone {
     width: 100%;
     max-width: 420px;
-    min-height: 720px;
-    margin: auto;
+    min-height: 750px;
     background: white;
-    border-radius: 18px;
+    border-radius: 28px;
     overflow: hidden;
-    box-shadow: 0 5px 25px #00000018;
     position: relative;
+    box-shadow: 0 12px 35px rgba(80, 40, 100, 0.2);
+    padding-bottom: 65px;
 }
 
 .page {
     display: none;
-    min-height: 720px;
-    padding-bottom: 85px;
+    animation: fadeIn 0.3s ease;
 }
 
 .page.active {
     display: block;
 }
 
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
 /* WELCOME PAGE */
 .home {
-    min-height: 720px;
-    padding: 30px 24px;
-    background: linear-gradient(145deg, #fbc2eb, #d6c1ff 55%, #a6c1ee);
-    display: flex;
+    min-height: 750px;
+    padding: 35px 25px;
+    background: linear-gradient(150deg, #f8d9ed, #d9c8f4, #fce8ef);
+    display: none;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
 }
 
-.home-label {
+.home.active {
+    display: flex;
+}
+
+.welcome-label {
+    background: rgba(255,255,255,0.65);
+    padding: 9px 17px;
+    border-radius: 30px;
     font-size: 11px;
-    letter-spacing: 3px;
+    letter-spacing: 1.5px;
+    color: #76518b;
     font-weight: bold;
-    color: #654b80;
     margin-bottom: 35px;
 }
 
 .home h1 {
-    font-size: 39px;
-    line-height: 1.12;
-    color: #35234d;
-    margin: 0 0 20px;
+    font-size: 36px;
+    color: #67427d;
+    line-height: 1.25;
+    margin-bottom: 18px;
 }
 
-.home-subtitle {
+.home p {
+    color: #705b7b;
     font-size: 15px;
-    line-height: 1.7;
-    color: #51415f;
-    max-width: 290px;
+    line-height: 1.6;
 }
 
-.home-message {
-    margin: 35px 0;
-    padding: 18px;
-    border: 1px solid #ffffffa8;
-    border-radius: 15px;
-    background: #ffffff55;
-    width: 100%;
-}
-
-.home-message strong {
-    display: block;
-    font-size: 13px;
-    letter-spacing: 1px;
-    margin-bottom: 7px;
-    color: #49315f;
-}
-
-.home-message p {
-    margin: 0;
-    font-size: 13px;
-    color: #59466b;
-}
-
-.primary-btn {
-    border: none;
-    background: #754c91;
-    color: white;
-    border-radius: 30px;
-    padding: 15px 35px;
+.home .main-message {
+    margin-top: 35px;
+    font-size: 19px;
     font-weight: bold;
-    font-size: 14px;
+    color: #704a84;
+}
+
+.home .sub-message {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.start-btn {
+    margin-top: 45px;
+    border: none;
+    background: #865ca0;
+    color: white;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 4px 12px #65408035;
+    box-shadow: 0 5px 15px rgba(90,50,120,0.2);
 }
 
-.primary-btn:active {
-    transform: scale(.97);
+.start-btn:hover {
+    background: #704786;
 }
 
-/* INSTAGRAM TOP BAR */
+/* INSTAGRAM HEADER */
 .topbar {
-    height: 58px;
-    padding: 0 16px;
+    height: 55px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 0 16px;
     border-bottom: 1px solid #eee;
-    background: white;
 }
 
 .logo {
     font-family: cursive;
     font-size: 25px;
     font-weight: bold;
+    color: #333;
 }
 
 .top-icons {
@@ -139,55 +144,56 @@ body {
 .stories {
     display: flex;
     gap: 14px;
-    padding: 14px 12px;
-    overflow-x: auto;
+    padding: 13px 12px;
+    overflow: hidden;
     border-bottom: 1px solid #eee;
 }
 
 .story {
-    min-width: 62px;
+    min-width: 58px;
     text-align: center;
-    font-size: 11px;
+    font-size: 10px;
+    color: #555;
 }
 
 .story-circle {
-    width: 57px;
-    height: 57px;
+    width: 55px;
+    height: 55px;
     border-radius: 50%;
     padding: 3px;
-    margin: 0 auto 5px;
-    background: linear-gradient(45deg, #ffb347, #ed4b87, #a64de6);
+    margin: auto auto 5px;
+    background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7);
 }
 
-.story-circle span {
+.story-inner {
     width: 100%;
     height: 100%;
+    background: #f4e5f3;
     border: 2px solid white;
-    background: #f1d9ed;
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 25px;
+    font-size: 23px;
 }
 
 /* POST */
 .post-user {
     display: flex;
     align-items: center;
-    padding: 12px;
     gap: 10px;
+    padding: 11px 14px;
 }
 
 .avatar {
-    width: 37px;
-    height: 37px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #f7c6df, #b7a0e8);
+    background: linear-gradient(135deg, #e5c3ed, #f4b9cf);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
+    font-size: 19px;
 }
 
 .username {
@@ -195,299 +201,363 @@ body {
     font-weight: bold;
 }
 
+.location {
+    font-size: 10px;
+    color: #888;
+    margin-top: 3px;
+}
+
+.more {
+    margin-left: auto;
+    font-size: 20px;
+}
+
+/* POST IMAGE */
 .post-image {
-    width: 100%;
-    height: 280px;
-    background: linear-gradient(135deg, #f5d9e9, #d8c8f0);
+    height: 230px;
+    background: linear-gradient(135deg, #f3d9e9, #d9c9ee);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.photo-emoji {
+    font-size: 95px;
+}
+
+.photo-label {
+    position: absolute;
+    bottom: 12px;
+    background: rgba(255,255,255,0.85);
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 11px;
+    color: #70547b;
+}
+
+/* POST CONTENT */
+.post-actions {
+    padding: 9px 14px 3px;
+    font-size: 23px;
+    display: flex;
+    gap: 15px;
+}
+
+.post-caption {
+    padding: 4px 14px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.comments {
+    padding: 4px 14px;
+    font-size: 11px;
+    color: #555;
+    line-height: 1.55;
+}
+
+.notice {
+    margin: 8px 14px;
+    background: #fff1f5;
+    border-left: 3px solid #e78ba9;
+    padding: 8px 10px;
+    font-size: 11px;
+    color: #9a5270;
+    border-radius: 5px;
+}
+
+/* QUESTION */
+.question-heading {
+    padding: 13px 15px 10px;
+    text-align: center;
+    background: #faf5fc;
+    border-top: 1px solid #eee;
+}
+
+.question-heading h2 {
+    color: #744c89;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.question-heading p {
+    font-size: 11px;
+    color: #777;
+}
+
+/* CHOICES */
+.choice-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    padding: 10px 12px 18px;
+}
+
+.choice {
+    min-height: 82px;
+    border: 1px solid #eadced;
+    background: #fff;
+    border-radius: 13px;
+    padding: 10px 8px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 20px;
-}
-
-.post-image .photo-emoji {
-    font-size: 85px;
-    margin-bottom: 12px;
-}
-
-.post-image p {
-    font-size: 13px;
-    color: #6c4d76;
-    margin: 0;
-}
-
-.post-actions {
-    padding: 12px 14px 4px;
-    font-size: 24px;
-    display: flex;
-    gap: 17px;
-}
-
-.post-caption {
-    padding: 5px 14px;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.post-caption strong {
-    margin-right: 5px;
-}
-
-.comments {
-    padding: 5px 14px;
-    font-size: 12px;
-    line-height: 1.7;
-    color: #555;
-}
-
-.notice {
-    margin: 12px 14px;
-    padding: 10px;
-    background: #fff3f7;
-    border-left: 3px solid #e47ca8;
-    font-size: 12px;
-    color: #75445b;
-}
-
-.feed-content {
-    padding-bottom: 70px;
-}
-
-.question-heading {
-    padding: 16px;
-    text-align: center;
-}
-
-.question-heading h2 {
-    font-size: 19px;
-    margin: 5px 0;
-}
-
-.question-heading p {
-    font-size: 12px;
-    color: #777;
-    line-height: 1.5;
-}
-
-.choice-list {
-    padding: 0 14px 20px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-
-.choice {
-    border: 1px solid #e8dce9;
-    border-radius: 12px;
-    background: white;
-    padding: 15px 10px;
-    text-align: left;
     cursor: pointer;
-    min-height: 92px;
-    transition: .2s;
+    transition: 0.2s;
 }
 
 .choice:hover {
-    background: #fbf3fa;
-    border-color: #c69acb;
+    background: #f9effb;
+    border-color: #c9a5d6;
+    transform: translateY(-2px);
 }
 
 .choice .emoji {
-    font-size: 23px;
-    display: block;
-    margin-bottom: 8px;
-}
-
-.choice strong {
-    display: block;
-    font-size: 12px;
+    font-size: 22px;
     margin-bottom: 5px;
 }
 
+.choice strong {
+    color: #68477a;
+    font-size: 11px;
+}
+
 .choice small {
-    font-size: 10px;
-    color: #777;
-    line-height: 1.4;
+    font-size: 9px;
+    color: #888;
+    margin-top: 4px;
 }
 
 /* RESULT PAGE */
 .result-page {
-    min-height: 720px;
-    padding: 35px 22px 100px;
-    background: linear-gradient(160deg, #f9e4f0, #e8e1fa, #dce9fa);
+    padding: 35px 23px;
+    min-height: 650px;
     text-align: center;
-}
-
-.result-label {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #795b88;
-    font-weight: bold;
+    background: linear-gradient(160deg, #fff, #faf1fb);
 }
 
 .result-icon {
-    width: 100px;
-    height: 100px;
-    margin: 35px auto 20px;
-    background: #ffffffa8;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 48px;
+    font-size: 65px;
+    margin: 30px 0 15px;
 }
 
 .result-page h2 {
-    color: #50365f;
-    font-size: 23px;
-    line-height: 1.3;
+    color: #704b84;
+    font-size: 25px;
+    margin-bottom: 12px;
 }
 
-.result-description {
+.result-tag {
+    display: inline-block;
+    background: #f0e3f5;
+    color: #79558a;
+    padding: 8px 17px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 12px;
+    margin: 12px 0 20px;
+}
+
+.result-page p {
     font-size: 14px;
-    color: #66566e;
     line-height: 1.7;
-    margin: 15px 0 25px;
-}
-
-.value-card {
-    padding: 18px;
-    background: #ffffffa8;
-    border-radius: 15px;
-    margin: 20px 0 30px;
-}
-
-.value-card small {
-    display: block;
-    color: #826c8b;
-    font-size: 10px;
-    letter-spacing: 2px;
-    margin-bottom: 9px;
-}
-
-.value-card strong {
-    font-size: 19px;
-    color: #65447b;
+    color: #666;
 }
 
 .result-note {
-    font-size: 12px;
-    line-height: 1.7;
-    color: #65566c;
-    margin-bottom: 25px;
+    margin-top: 25px;
+    background: white;
+    border-radius: 15px;
+    padding: 17px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #765c80;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
 }
 
-/* REFLECTION */
+/* REFLECTION PAGE */
 .reflection {
-    padding: 25px 18px 100px;
+    padding: 25px 20px;
+    min-height: 650px;
+    background: linear-gradient(160deg, #fff, #f7edf9);
 }
 
 .reflection h2 {
-    font-size: 21px;
-    color: #61436f;
-    margin-bottom: 8px;
+    text-align: center;
+    color: #744c89;
+    margin: 20px 0 10px;
+    font-size: 24px;
 }
 
 .reflection-intro {
+    text-align: center;
+    color: #888;
     font-size: 12px;
-    color: #777;
-    line-height: 1.6;
-    margin-bottom: 22px;
+    margin-bottom: 25px;
 }
 
 .reflect-card {
-    padding: 16px;
-    border: 1px solid #eee2ef;
-    border-radius: 13px;
+    background: white;
+    padding: 17px;
+    border-radius: 14px;
     margin-bottom: 13px;
-    background: #fffafd;
-}
-
-.reflect-card strong {
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
     font-size: 13px;
-    line-height: 1.5;
-}
-
-.reflect-card p {
-    font-size: 11px;
-    color: #777;
-    margin-bottom: 0;
-    line-height: 1.5;
+    line-height: 1.6;
+    color: #654b72;
 }
 
 .reflect-number {
-    display: inline-block;
-    background: #f1e2f3;
-    color: #78568b;
-    border-radius: 50%;
-    width: 25px;
-    height: 25px;
-    text-align: center;
-    line-height: 25px;
-    margin-right: 5px;
+    color: #b27bc2;
     font-weight: bold;
+    font-size: 12px;
+    margin-bottom: 6px;
 }
 
-/* BOTTOM NAVIGATION */
+/* BUTTONS */
+.action-btn {
+    border: none;
+    background: #865ca0;
+    color: white;
+    padding: 13px 23px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 22px;
+}
+
+.action-btn:hover {
+    background: #704786;
+}
+
+/* BOTTOM NAV */
 .bottom-nav {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 57px;
+    height: 58px;
     background: white;
     border-top: 1px solid #eee;
     display: flex;
-    align-items: center;
     justify-content: space-around;
-    z-index: 10;
+    align-items: center;
+    z-index: 5;
 }
 
 .nav-item {
     border: none;
-    background: none;
+    background: transparent;
     font-size: 22px;
     cursor: pointer;
     color: #555;
 }
 
-.nav-item:active {
-    transform: scale(.9);
-}
-
-.footer {
-    text-align: center;
-    font-size: 10px;
-    color: #aaa;
-    padding: 12px;
-}
-
+/* MOBILE */
 @media (max-width: 600px) {
     body {
         padding: 0;
-        background: #ffffff;
+        background: white;
+        align-items: flex-start;
     }
 
     .phone {
         width: 100%;
-        max-width: 100%;
         min-height: 100vh;
-        min-height: 100dvh;
-        margin: 0;
         border-radius: 0;
         box-shadow: none;
     }
 
-    .page {
-        min-height: 100vh;
-        min-height: 100dvh;
-    }
-
     .home {
         min-height: 100vh;
-        min-height: 100dvh;
+    }
+
+    .stories {
+        padding: 8px 10px;
+        gap: 9px;
+    }
+
+    .story {
+        min-width: 50px;
+        font-size: 9px;
+    }
+
+    .story-circle {
+        width: 45px;
+        height: 45px;
+    }
+
+    .post-user {
+        padding: 8px 12px;
+    }
+
+    .avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .post-image {
+        height: 150px;
+    }
+
+    .photo-emoji {
+        font-size: 65px;
+    }
+
+    .post-actions {
+        padding: 7px 12px 2px;
+        font-size: 21px;
+    }
+
+    .post-caption {
+        font-size: 12px;
+        padding: 3px 12px;
+    }
+
+    .comments {
+        padding: 2px 12px;
+        font-size: 11px;
+        line-height: 1.45;
+    }
+
+    .notice {
+        margin: 7px 12px;
+        padding: 7px;
+        font-size: 11px;
+    }
+
+    .question-heading {
+        padding: 9px 12px;
+    }
+
+    .question-heading h2 {
+        font-size: 17px;
+    }
+
+    .choice-list {
+        gap: 7px;
+        padding: 0 10px 18px;
+    }
+
+    .choice {
+        min-height: 75px;
+        padding: 8px 6px;
+    }
+
+    .choice .emoji {
+        font-size: 20px;
+    }
+
+    .choice strong {
+        font-size: 11px;
+    }
+
+    .choice small {
+        font-size: 9px;
     }
 }
 </style>
@@ -497,29 +567,25 @@ body {
 
 <div class="phone">
 
-    <!-- WELCOME PAGE -->
+    <!-- WELCOME PAGE: FIRST VISIT ONLY -->
     <section id="home" class="page home">
-        <div class="home-label">KEMPEN KESEDARAN DIGITAL</div>
+        <div class="welcome-label">KEMPEN KESEDARAN DIGITAL</div>
 
-        <h1>JEJAK<br>DIGITAL<br>ANDA</h1>
+        <h1>JEJAK<br>DIGITAL ANDA</h1>
 
-        <p class="home-subtitle">
-            Adakah tindakan anda menyumbang kepada buli siber?
-        </p>
+        <p>Adakah tindakan anda menyumbang kepada buli siber?</p>
 
-        <div class="home-message">
-            <strong>SETIAP KLIK ADA KESAN</strong>
-            <p>Fikir sebelum bertindak.</p>
-        </div>
+        <div class="main-message">SETIAP KLIK ADA KESAN</div>
+        <div class="sub-message">Fikir sebelum bertindak.</div>
 
-        <button class="primary-btn" onclick="go('feed')">
-            MULA SEKARANG →
+        <button class="start-btn" onclick="startExperience()">
+            MULA SEKARANG
         </button>
     </section>
 
 
     <!-- INSTAGRAM FEED -->
-    <section id="feed" class="page active">
+    <section id="feed" class="page">
 
         <div class="topbar">
             <div class="logo">Instagram</div>
@@ -528,117 +594,119 @@ body {
 
         <div class="stories">
             <div class="story">
-                <div class="story-circle"><span>😊</span></div>
-                Cerita anda
-            </div>
-            <div class="story">
-                <div class="story-circle"><span>👩</span></div>
-                amira_01
-            </div>
-            <div class="story">
-                <div class="story-circle"><span>🧑</span></div>
-                daniel_02
-            </div>
-            <div class="story">
-                <div class="story-circle"><span>👧</span></div>
-                alya_03
-            </div>
-            <div class="story">
-                <div class="story-circle"><span>🧑‍🦱</span></div>
-                hakim_04
-            </div>
-        </div>
-
-        <div class="feed-content">
-
-            <div class="post-user">
-                <div class="avatar">👩</div>
-                <div>
-                    <div class="username">classmate_01</div>
-                    <small>Cadangan untuk anda</small>
+                <div class="story-circle">
+                    <div class="story-inner">👤</div>
                 </div>
+                Your story
             </div>
 
-            <div class="post-image">
-                <div class="photo-emoji">📸</div>
-                <p>Gambar rakan sekelas</p>
+            <div class="story">
+                <div class="story-circle">
+                    <div class="story-inner">😊</div>
+                </div>
+                friend_01
             </div>
 
-            <div class="post-actions">
-                <span>♡</span>
-                <span>♧</span>
-                <span>➤</span>
+            <div class="story">
+                <div class="story-circle">
+                    <div class="story-inner">🌸</div>
+                </div>
+                friend_02
             </div>
 
-            <div class="post-caption">
-                <strong>classmate_01</strong>
-                Lihatlah gambar dia 😂 Memang memalukan!
+            <div class="story">
+                <div class="story-circle">
+                    <div class="story-inner">⭐</div>
+                </div>
+                friend_03
             </div>
 
-            <div class="comments">
-                <div><strong>user_01</strong> Hahaha 😂</div>
-                <div><strong>user_02</strong> Memang kelakar!</div>
-                <div><strong>user_03</strong> Kesian dia...</div>
-            </div>
-
-            <div class="notice">
-                ⚠ Gambar dimuat naik tanpa izin.
-            </div>
-
-            <div class="question-heading">
-                <h2>Apakah tindakan anda?</h2>
-                <p>
-                    Anda melihat hantaran ini di media sosial.
-                    Pilih tindakan yang akan anda lakukan.
-                </p>
-            </div>
-
-            <div class="choice-list">
-
-                <button class="choice" onclick="choose('like')">
-                    <span class="emoji">❤️</span>
-                    <strong>Suka (Like)</strong>
-                    <small>Menyukai hantaran</small>
-                </button>
-
-                <button class="choice" onclick="choose('positive')">
-                    <span class="emoji">💬</span>
-                    <strong>Komen positif</strong>
-                    <small>Memberi sokongan kepada mangsa</small>
-                </button>
-
-                <button class="choice" onclick="choose('negative')">
-                    <span class="emoji">😡</span>
-                    <strong>Komen negatif</strong>
-                    <small>Mengejek atau menghina mangsa</small>
-                </button>
-
-                <button class="choice" onclick="choose('share')">
-                    <span class="emoji">↗️</span>
-                    <strong>Kongsi (Share)</strong>
-                    <small>Menyebarkan hantaran</small>
-                </button>
-
-                <button class="choice" onclick="choose('ignore')">
-                    <span class="emoji">👀</span>
-                    <strong>Abaikan (Ignore)</strong>
-                    <small>Mengabaikan hantaran</small>
-                </button>
-
-                <button class="choice" onclick="choose('report')">
-                    <span class="emoji">🛡️</span>
-                    <strong>Laporkan & Sokong</strong>
-                    <small>Melapor dan membantu mangsa</small>
-                </button>
-
+            <div class="story">
+                <div class="story-circle">
+                    <div class="story-inner">🦋</div>
+                </div>
+                friend_04
             </div>
         </div>
 
-        <div class="bottom-nav">
-            <button class="nav-item" onclick="go('home')">⌂</button>
-            <button class="nav-item" onclick="go('feed')">⌕</button>
-            <button class="nav-item" onclick="go('reflection')">♡</button>
-            <button class="nav-item" onclick="go('home')">👤</button>
+        <div class="post-user">
+            <div class="avatar">👤</div>
+            <div>
+                <div class="username">classmate_01</div>
+                <div class="location">Kampus</div>
+            </div>
+            <div class="more">•••</div>
+        </div>
+
+        <div class="post-image">
+            <div class="photo-emoji">📸</div>
+            <div class="photo-label">Gambar rakan sekelas</div>
+        </div>
+
+        <div class="post-actions">
+            <span>♡</span>
+            <span>♧</span>
+            <span>➤</span>
+            <span style="margin-left:auto;">♧</span>
+        </div>
+
+        <div class="post-caption">
+            <strong>classmate_01</strong>
+            Lihatlah gambar dia 😂 Memang memalukan!
+        </div>
+
+        <div class="comments">
+            <div><strong>friend_02</strong> Hahaha 😂</div>
+            <div><strong>friend_03</strong> Memang lawak!</div>
+        </div>
+
+        <div class="notice">
+            ⚠️ Gambar dimuat naik tanpa izin.
+        </div>
+
+        <div class="question-heading">
+            <h2>Apakah tindakan anda?</h2>
+            <p>Pilih satu tindakan yang akan anda lakukan.</p>
+        </div>
+
+        <div class="choice-list">
+
+            <button class="choice" onclick="choose('like')">
+                <span class="emoji">❤️</span>
+                <strong>Suka (Like)</strong>
+                <small>Menyukai hantaran</small>
+            </button>
+
+            <button class="choice" onclick="choose('positive')">
+                <span class="emoji">💬</span>
+                <strong>Komen positif</strong>
+                <small>Memberi sokongan kepada mangsa</small>
+            </button>
+
+            <button class="choice" onclick="choose('negative')">
+                <span class="emoji">😡</span>
+                <strong>Komen negatif</strong>
+                <small>Mengejek atau menghina mangsa</small>
+            </button>
+
+            <button class="choice" onclick="choose('share')">
+                <span class="emoji">📤</span>
+                <strong>Kongsi (Share)</strong>
+                <small>Menyebarkan hantaran</small>
+            </button>
+
+            <button class="choice" onclick="choose('ignore')">
+                <span class="emoji">🙈</span>
+                <strong>Abaikan (Ignore)</strong>
+                <small>Mengabaikan hantaran</small>
+            </button>
+
+            <button class="choice" onclick="choose('report')">
+                <span class="emoji">🛡️</span>
+                <strong>Laporkan & Sokong</strong>
+                <small>Melapor dan membantu mangsa</small>
+            </button>
+
         </div>
     </section>
 
@@ -646,180 +714,189 @@ body {
     <!-- RESULT PAGE -->
     <section id="result" class="page result-page">
 
-        <div class="result-label">JEJAK DIGITAL ANDA</div>
+        <div class="result-icon" id="resultIcon">💜</div>
 
-        <div class="result-icon" id="resultIcon">💭</div>
+        <h2 id="resultTitle">Keputusan Anda</h2>
 
-        <h2 id="resultTitle">ANDA MEMILIH...</h2>
+        <div class="result-tag" id="resultTag">NILAI MURNI</div>
 
-        <p class="result-description" id="resultText"></p>
+        <p id="resultText"></p>
 
-        <div class="value-card">
-            <small>NILAI YANG PERLU DIAMALKAN</small>
-            <strong id="resultValue"></strong>
-        </div>
+        <div class="result-note" id="resultNote"></div>
 
-        <p class="result-note" id="resultNote">
-            Setiap tindakan dalam talian boleh memberi kesan kepada orang lain.
-        </p>
-
-        <button class="primary-btn" onclick="go('reflection')">
+        <button class="action-btn" onclick="go('reflection')">
             TERUSKAN →
         </button>
 
-        <div class="bottom-nav">
-            <button class="nav-item" onclick="go('home')">⌂</button>
-            <button class="nav-item" onclick="go('feed')">⌕</button>
-            <button class="nav-item" onclick="go('reflection')">♡</button>
-            <button class="nav-item" onclick="go('home')">👤</button>
-        </div>
+        <br>
+
+        <button class="action-btn" onclick="restart()">
+            CUBA LAGI
+        </button>
+
     </section>
 
 
     <!-- REFLECTION PAGE -->
     <section id="reflection" class="page reflection">
 
-        <div class="topbar">
-            <div class="logo">Refleksi</div>
-            <div class="top-icons">♡</div>
-        </div>
-
-        <h2>Fikir Sebelum Bertindak 💭</h2>
+        <h2>Fikir Sebelum Bertindak</h2>
 
         <p class="reflection-intro">
-            Setiap tindakan digital mempunyai kesan.
-            Mari kita fikirkan bersama.
+            Setiap tindakan di dunia digital membawa kesan.
         </p>
 
         <div class="reflect-card">
-            <strong>
-                <span class="reflect-number">1</span>
-                Adakah tindakan kecil di media sosial boleh menyakiti perasaan orang lain?
-            </strong>
-            <p>Fikirkan kesan Like, komen dan perkongsian anda.</p>
+            <div class="reflect-number">01</div>
+            Adakah tindakan kecil di media sosial boleh menyakiti perasaan orang lain?
         </div>
 
         <div class="reflect-card">
-            <strong>
-                <span class="reflect-number">2</span>
-                Apakah yang boleh anda lakukan apabila melihat buli siber?
-            </strong>
-            <p>Fikirkan cara membantu mangsa dan menghentikan penyebaran.</p>
+            <div class="reflect-number">02</div>
+            Apakah yang boleh anda lakukan apabila melihat buli siber?
         </div>
 
         <div class="reflect-card">
-            <strong>
-                <span class="reflect-number">3</span>
-                Bagaimanakah kita boleh mewujudkan ruang digital yang lebih selamat?
-            </strong>
-            <p>Amalkan empati, hormat dan tanggungjawab.</p>
+            <div class="reflect-number">03</div>
+            Bagaimanakah kita boleh mewujudkan ruang digital yang lebih selamat?
         </div>
 
-        <div class="home-message" style="margin-top:25px;">
-            <strong>JADILAH PENGGUNA DIGITAL YANG BERTANGGUNGJAWAB</strong>
-            <p>Fikir sebelum klik. Hormati sebelum berkongsi.</p>
-        </div>
-
-        <div style="text-align:center; margin-top:20px;">
-            <button class="primary-btn" onclick="restart()">
-                CUBA SEKALI LAGI ↻
+        <div style="text-align:center;">
+            <button class="action-btn" onclick="restart()">
+                KEMBALI KE AKTIVITI
             </button>
         </div>
 
-        <div class="footer">
-            JEJAK DIGITAL ANDA · KEMPEN KESEDARAN DIGITAL
-        </div>
-
-        <div class="bottom-nav">
-            <button class="nav-item" onclick="go('home')">⌂</button>
-            <button class="nav-item" onclick="go('feed')">⌕</button>
-            <button class="nav-item" onclick="go('reflection')">♡</button>
-            <button class="nav-item" onclick="go('home')">👤</button>
-        </div>
     </section>
+
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bottom-nav" id="bottomNav" style="display:none;">
+        <button class="nav-item" onclick="go('feed')" aria-label="Home">⌂</button>
+        <button class="nav-item" onclick="go('reflection')" aria-label="Reflection">♡</button>
+        <button class="nav-item" onclick="restart()" aria-label="Restart">⟳</button>
+    </div>
 
 </div>
 
 
 <script>
-const results = {
-    like: {
-        icon: "❤️",
-        title: "ANDA MEMILIH SUKA",
-        text: "Mungkin menunjukkan sokongan terhadap ejekan dan menyebabkan hantaran negatif mendapat lebih perhatian.",
-        value: "HORMAT",
-        note: "Fikirkan kandungan hantaran sebelum memberikan Like. Sokongan kecil juga boleh mempengaruhi orang lain."
-    },
 
-    positive: {
-        icon: "💗",
-        title: "ANDA MEMILIH KOMEN POSITIF",
-        text: "Memberi semangat dan sokongan kepada mangsa serta membantu mewujudkan suasana yang lebih positif.",
-        value: "KEPRIHATINAN",
-        note: "Kata-kata yang baik boleh membantu mangsa berasa dihargai dan tidak keseorangan."
-    },
-
-    negative: {
-        icon: "😡",
-        title: "ANDA MEMILIH KOMEN NEGATIF",
-        text: "Menyakiti perasaan mangsa dan boleh menggalakkan lebih banyak ejekan.",
-        value: "EMPATI",
-        note: "Cuba memahami perasaan orang lain sebelum menulis komen. Elakkan kata-kata yang menghina."
-    },
-
-    share: {
-        icon: "↗️",
-        title: "ANDA MEMILIH KONGSI",
-        text: "Menyebarkan gambar atau hantaran tanpa izin boleh menjejaskan privasi dan maruah seseorang.",
-        value: "PRIVASI",
-        note: "Dapatkan kebenaran sebelum berkongsi gambar atau maklumat peribadi orang lain."
-    },
-
-    ignore: {
-        icon: "👀",
-        title: "ANDA MEMILIH ABAIKAN",
-        text: "Tidak menyertai ejekan merupakan tindakan yang lebih baik, tetapi mangsa mungkin masih memerlukan bantuan.",
-        value: "KEPRIHATINAN",
-        note: "Selain tidak menyertai buli, anda juga boleh membantu mangsa atau melaporkan kandungan yang berbahaya."
-    },
-
-    report: {
-        icon: "🛡️",
-        title: "ANDA MEMILIH LAPORKAN & SOKONG",
-        text: "Membantu mangsa dan mengambil tindakan untuk menghentikan penyebaran kandungan yang menyakitkan.",
-        value: "TANGGUNGJAWAB",
-        note: "Melaporkan kandungan yang membahayakan dan menyokong mangsa dapat membantu mewujudkan ruang digital yang lebih selamat."
-    }
-};
-
-
+/* PAGE NAVIGATION */
 function go(id) {
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
     });
 
-    document.getElementById(id).classList.add("active");
+    const target = document.getElementById(id);
+
+    if (target) {
+        target.classList.add('active');
+    }
+
+    const nav = document.getElementById('bottomNav');
+
+    if (nav) {
+        nav.style.display = id === 'home' ? 'none' : 'flex';
+    }
 
     window.scrollTo(0, 0);
 }
 
 
+/* FIRST VISIT / RETURN VISIT */
+function startExperience() {
+    localStorage.setItem('welcomeShown', 'true');
+    go('feed');
+}
+
+window.addEventListener('DOMContentLoaded', function () {
+    const welcomeShown = localStorage.getItem('welcomeShown');
+
+    if (welcomeShown === 'true') {
+        go('feed');
+    } else {
+        go('home');
+    }
+});
+
+
+/* ACTION RESULTS */
+const results = {
+
+    like: {
+        icon: '❤️',
+        title: 'Anda Menyukai Hantaran',
+        tag: 'HORMAT',
+        text: 'Menyukai hantaran yang memalukan seseorang boleh dianggap menyokong tindakan tersebut dan menarik lebih banyak perhatian kepada kandungan yang menyakitkan.',
+        note: 'Fikir dahulu sebelum menekan butang Like. Sokongan kecil anda boleh memberi kesan kepada mangsa.'
+    },
+
+    positive: {
+        icon: '💜',
+        title: 'Anda Memberi Sokongan',
+        tag: 'KEPRIHATINAN',
+        text: 'Komen positif boleh membantu mangsa berasa dihargai dan tidak keseorangan.',
+        note: 'Gunakan kata-kata yang baik untuk membina persekitaran digital yang positif.'
+    },
+
+    negative: {
+        icon: '⚠️',
+        title: 'Anda Meninggalkan Komen Negatif',
+        tag: 'EMPATI',
+        text: 'Komen yang menghina atau mengejek boleh menjejaskan emosi dan keyakinan diri mangsa.',
+        note: 'Letakkan diri anda di tempat mangsa. Fikirkan perasaan orang lain sebelum memberikan komen.'
+    },
+
+    share: {
+        icon: '📤',
+        title: 'Anda Berkongsi Hantaran',
+        tag: 'PRIVASI',
+        text: 'Berkongsi gambar tanpa izin boleh menyebarkan kandungan yang memalukan dan melanggar privasi seseorang.',
+        note: 'Hormati privasi orang lain. Jangan menyebarkan gambar atau maklumat tanpa kebenaran.'
+    },
+
+    ignore: {
+        icon: '🙈',
+        title: 'Anda Mengabaikan Hantaran',
+        tag: 'KEPRIHATINAN',
+        text: 'Mengabaikan hantaran mungkin tidak menyebarkan kandungan tersebut, tetapi mangsa masih memerlukan sokongan.',
+        note: 'Selain tidak terlibat, anda boleh melaporkan kandungan dan memberikan sokongan kepada mangsa.'
+    },
+
+    report: {
+        icon: '🛡️',
+        title: 'Anda Memilih Untuk Bertindak',
+        tag: 'TANGGUNGJAWAB',
+        text: 'Melaporkan kandungan yang memudaratkan dan menyokong mangsa merupakan tindakan yang bertanggungjawab.',
+        note: 'Jadilah pengguna digital yang prihatin. Bantu mewujudkan ruang digital yang lebih selamat.'
+    }
+
+};
+
+
+/* CHOOSE ACTION */
 function choose(action) {
     const result = results[action];
 
-    document.getElementById("resultIcon").textContent = result.icon;
-    document.getElementById("resultTitle").textContent = result.title;
-    document.getElementById("resultText").textContent = result.text;
-    document.getElementById("resultValue").textContent = result.value;
-    document.getElementById("resultNote").textContent = result.note;
+    if (!result) return;
 
-    go("result");
+    document.getElementById('resultIcon').textContent = result.icon;
+    document.getElementById('resultTitle').textContent = result.title;
+    document.getElementById('resultTag').textContent = result.tag;
+    document.getElementById('resultText').textContent = result.text;
+    document.getElementById('resultNote').textContent = result.note;
+
+    go('result');
 }
 
 
+/* RESTART: NEVER SHOW WELCOME AGAIN */
 function restart() {
-    go("feed");
+    localStorage.setItem('welcomeShown', 'true');
+    go('feed');
 }
+
 </script>
 
 </body>
