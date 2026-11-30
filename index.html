@@ -1,0 +1,826 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jejak Digital Anda</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px 10px;
+    background: #e9e9e9;
+    color: #262626;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.phone {
+    width: 100%;
+    max-width: 420px;
+    min-height: 720px;
+    margin: auto;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px #00000018;
+    position: relative;
+}
+
+.page {
+    display: none;
+    min-height: 720px;
+    padding-bottom: 85px;
+}
+
+.page.active {
+    display: block;
+}
+
+/* WELCOME PAGE */
+.home {
+    min-height: 720px;
+    padding: 30px 24px;
+    background: linear-gradient(145deg, #fbc2eb, #d6c1ff 55%, #a6c1ee);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.home-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    color: #654b80;
+    margin-bottom: 35px;
+}
+
+.home h1 {
+    font-size: 39px;
+    line-height: 1.12;
+    color: #35234d;
+    margin: 0 0 20px;
+}
+
+.home-subtitle {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #51415f;
+    max-width: 290px;
+}
+
+.home-message {
+    margin: 35px 0;
+    padding: 18px;
+    border: 1px solid #ffffffa8;
+    border-radius: 15px;
+    background: #ffffff55;
+    width: 100%;
+}
+
+.home-message strong {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+    color: #49315f;
+}
+
+.home-message p {
+    margin: 0;
+    font-size: 13px;
+    color: #59466b;
+}
+
+.primary-btn {
+    border: none;
+    background: #754c91;
+    color: white;
+    border-radius: 30px;
+    padding: 15px 35px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #65408035;
+}
+
+.primary-btn:active {
+    transform: scale(.97);
+}
+
+/* INSTAGRAM TOP BAR */
+.topbar {
+    height: 58px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    background: white;
+}
+
+.logo {
+    font-family: cursive;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.top-icons {
+    font-size: 22px;
+}
+
+/* STORIES */
+.stories {
+    display: flex;
+    gap: 14px;
+    padding: 14px 12px;
+    overflow-x: auto;
+    border-bottom: 1px solid #eee;
+}
+
+.story {
+    min-width: 62px;
+    text-align: center;
+    font-size: 11px;
+}
+
+.story-circle {
+    width: 57px;
+    height: 57px;
+    border-radius: 50%;
+    padding: 3px;
+    margin: 0 auto 5px;
+    background: linear-gradient(45deg, #ffb347, #ed4b87, #a64de6);
+}
+
+.story-circle span {
+    width: 100%;
+    height: 100%;
+    border: 2px solid white;
+    background: #f1d9ed;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+}
+
+/* POST */
+.post-user {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    gap: 10px;
+}
+
+.avatar {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f7c6df, #b7a0e8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.username {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.post-image {
+    width: 100%;
+    height: 280px;
+    background: linear-gradient(135deg, #f5d9e9, #d8c8f0);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.post-image .photo-emoji {
+    font-size: 85px;
+    margin-bottom: 12px;
+}
+
+.post-image p {
+    font-size: 13px;
+    color: #6c4d76;
+    margin: 0;
+}
+
+.post-actions {
+    padding: 12px 14px 4px;
+    font-size: 24px;
+    display: flex;
+    gap: 17px;
+}
+
+.post-caption {
+    padding: 5px 14px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.post-caption strong {
+    margin-right: 5px;
+}
+
+.comments {
+    padding: 5px 14px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #555;
+}
+
+.notice {
+    margin: 12px 14px;
+    padding: 10px;
+    background: #fff3f7;
+    border-left: 3px solid #e47ca8;
+    font-size: 12px;
+    color: #75445b;
+}
+
+.feed-content {
+    padding-bottom: 70px;
+}
+
+.question-heading {
+    padding: 16px;
+    text-align: center;
+}
+
+.question-heading h2 {
+    font-size: 19px;
+    margin: 5px 0;
+}
+
+.question-heading p {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.5;
+}
+
+.choice-list {
+    padding: 0 14px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.choice {
+    border: 1px solid #e8dce9;
+    border-radius: 12px;
+    background: white;
+    padding: 15px 10px;
+    text-align: left;
+    cursor: pointer;
+    min-height: 92px;
+    transition: .2s;
+}
+
+.choice:hover {
+    background: #fbf3fa;
+    border-color: #c69acb;
+}
+
+.choice .emoji {
+    font-size: 23px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.choice strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.choice small {
+    font-size: 10px;
+    color: #777;
+    line-height: 1.4;
+}
+
+/* RESULT PAGE */
+.result-page {
+    min-height: 720px;
+    padding: 35px 22px 100px;
+    background: linear-gradient(160deg, #f9e4f0, #e8e1fa, #dce9fa);
+    text-align: center;
+}
+
+.result-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #795b88;
+    font-weight: bold;
+}
+
+.result-icon {
+    width: 100px;
+    height: 100px;
+    margin: 35px auto 20px;
+    background: #ffffffa8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+}
+
+.result-page h2 {
+    color: #50365f;
+    font-size: 23px;
+    line-height: 1.3;
+}
+
+.result-description {
+    font-size: 14px;
+    color: #66566e;
+    line-height: 1.7;
+    margin: 15px 0 25px;
+}
+
+.value-card {
+    padding: 18px;
+    background: #ffffffa8;
+    border-radius: 15px;
+    margin: 20px 0 30px;
+}
+
+.value-card small {
+    display: block;
+    color: #826c8b;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.value-card strong {
+    font-size: 19px;
+    color: #65447b;
+}
+
+.result-note {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #65566c;
+    margin-bottom: 25px;
+}
+
+/* REFLECTION */
+.reflection {
+    padding: 25px 18px 100px;
+}
+
+.reflection h2 {
+    font-size: 21px;
+    color: #61436f;
+    margin-bottom: 8px;
+}
+
+.reflection-intro {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.reflect-card {
+    padding: 16px;
+    border: 1px solid #eee2ef;
+    border-radius: 13px;
+    margin-bottom: 13px;
+    background: #fffafd;
+}
+
+.reflect-card strong {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.reflect-card p {
+    font-size: 11px;
+    color: #777;
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+.reflect-number {
+    display: inline-block;
+    background: #f1e2f3;
+    color: #78568b;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    text-align: center;
+    line-height: 25px;
+    margin-right: 5px;
+    font-weight: bold;
+}
+
+/* BOTTOM NAVIGATION */
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 57px;
+    background: white;
+    border-top: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 10;
+}
+
+.nav-item {
+    border: none;
+    background: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #555;
+}
+
+.nav-item:active {
+    transform: scale(.9);
+}
+
+.footer {
+    text-align: center;
+    font-size: 10px;
+    color: #aaa;
+    padding: 12px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 0;
+        background: #ffffff;
+    }
+
+    .phone {
+        width: 100%;
+        max-width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .page {
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    .home {
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+    <!-- WELCOME PAGE -->
+    <section id="home" class="page home active">
+        <div class="home-label">KEMPEN KESEDARAN DIGITAL</div>
+
+        <h1>JEJAK<br>DIGITAL<br>ANDA</h1>
+
+        <p class="home-subtitle">
+            Adakah tindakan anda menyumbang kepada buli siber?
+        </p>
+
+        <div class="home-message">
+            <strong>SETIAP KLIK ADA KESAN</strong>
+            <p>Fikir sebelum bertindak.</p>
+        </div>
+
+        <button class="primary-btn" onclick="go('feed')">
+            MULA SEKARANG →
+        </button>
+    </section>
+
+
+    <!-- INSTAGRAM FEED -->
+    <section id="feed" class="page">
+
+        <div class="topbar">
+            <div class="logo">Instagram</div>
+            <div class="top-icons">♡　✉</div>
+        </div>
+
+        <div class="stories">
+            <div class="story">
+                <div class="story-circle"><span>😊</span></div>
+                Cerita anda
+            </div>
+            <div class="story">
+                <div class="story-circle"><span>👩</span></div>
+                amira_01
+            </div>
+            <div class="story">
+                <div class="story-circle"><span>🧑</span></div>
+                daniel_02
+            </div>
+            <div class="story">
+                <div class="story-circle"><span>👧</span></div>
+                alya_03
+            </div>
+            <div class="story">
+                <div class="story-circle"><span>🧑‍🦱</span></div>
+                hakim_04
+            </div>
+        </div>
+
+        <div class="feed-content">
+
+            <div class="post-user">
+                <div class="avatar">👩</div>
+                <div>
+                    <div class="username">classmate_01</div>
+                    <small>Cadangan untuk anda</small>
+                </div>
+            </div>
+
+            <div class="post-image">
+                <div class="photo-emoji">📸</div>
+                <p>Gambar rakan sekelas</p>
+            </div>
+
+            <div class="post-actions">
+                <span>♡</span>
+                <span>♧</span>
+                <span>➤</span>
+            </div>
+
+            <div class="post-caption">
+                <strong>classmate_01</strong>
+                Lihatlah gambar dia 😂 Memang memalukan!
+            </div>
+
+            <div class="comments">
+                <div><strong>user_01</strong> Hahaha 😂</div>
+                <div><strong>user_02</strong> Memang kelakar!</div>
+                <div><strong>user_03</strong> Kesian dia...</div>
+            </div>
+
+            <div class="notice">
+                ⚠ Gambar dimuat naik tanpa izin.
+            </div>
+
+            <div class="question-heading">
+                <h2>Apakah tindakan anda?</h2>
+                <p>
+                    Anda melihat hantaran ini di media sosial.
+                    Pilih tindakan yang akan anda lakukan.
+                </p>
+            </div>
+
+            <div class="choice-list">
+
+                <button class="choice" onclick="choose('like')">
+                    <span class="emoji">❤️</span>
+                    <strong>Suka (Like)</strong>
+                    <small>Menyukai hantaran</small>
+                </button>
+
+                <button class="choice" onclick="choose('positive')">
+                    <span class="emoji">💬</span>
+                    <strong>Komen positif</strong>
+                    <small>Memberi sokongan kepada mangsa</small>
+                </button>
+
+                <button class="choice" onclick="choose('negative')">
+                    <span class="emoji">😡</span>
+                    <strong>Komen negatif</strong>
+                    <small>Mengejek atau menghina mangsa</small>
+                </button>
+
+                <button class="choice" onclick="choose('share')">
+                    <span class="emoji">↗️</span>
+                    <strong>Kongsi (Share)</strong>
+                    <small>Menyebarkan hantaran</small>
+                </button>
+
+                <button class="choice" onclick="choose('ignore')">
+                    <span class="emoji">👀</span>
+                    <strong>Abaikan (Ignore)</strong>
+                    <small>Mengabaikan hantaran</small>
+                </button>
+
+                <button class="choice" onclick="choose('report')">
+                    <span class="emoji">🛡️</span>
+                    <strong>Laporkan & Sokong</strong>
+                    <small>Melapor dan membantu mangsa</small>
+                </button>
+
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <button class="nav-item" onclick="go('home')">⌂</button>
+            <button class="nav-item" onclick="go('feed')">⌕</button>
+            <button class="nav-item" onclick="go('reflection')">♡</button>
+            <button class="nav-item" onclick="go('home')">👤</button>
+        </div>
+    </section>
+
+
+    <!-- RESULT PAGE -->
+    <section id="result" class="page result-page">
+
+        <div class="result-label">JEJAK DIGITAL ANDA</div>
+
+        <div class="result-icon" id="resultIcon">💭</div>
+
+        <h2 id="resultTitle">ANDA MEMILIH...</h2>
+
+        <p class="result-description" id="resultText"></p>
+
+        <div class="value-card">
+            <small>NILAI YANG PERLU DIAMALKAN</small>
+            <strong id="resultValue"></strong>
+        </div>
+
+        <p class="result-note" id="resultNote">
+            Setiap tindakan dalam talian boleh memberi kesan kepada orang lain.
+        </p>
+
+        <button class="primary-btn" onclick="go('reflection')">
+            TERUSKAN →
+        </button>
+
+        <div class="bottom-nav">
+            <button class="nav-item" onclick="go('home')">⌂</button>
+            <button class="nav-item" onclick="go('feed')">⌕</button>
+            <button class="nav-item" onclick="go('reflection')">♡</button>
+            <button class="nav-item" onclick="go('home')">👤</button>
+        </div>
+    </section>
+
+
+    <!-- REFLECTION PAGE -->
+    <section id="reflection" class="page reflection">
+
+        <div class="topbar">
+            <div class="logo">Refleksi</div>
+            <div class="top-icons">♡</div>
+        </div>
+
+        <h2>Fikir Sebelum Bertindak 💭</h2>
+
+        <p class="reflection-intro">
+            Setiap tindakan digital mempunyai kesan.
+            Mari kita fikirkan bersama.
+        </p>
+
+        <div class="reflect-card">
+            <strong>
+                <span class="reflect-number">1</span>
+                Adakah tindakan kecil di media sosial boleh menyakiti perasaan orang lain?
+            </strong>
+            <p>Fikirkan kesan Like, komen dan perkongsian anda.</p>
+        </div>
+
+        <div class="reflect-card">
+            <strong>
+                <span class="reflect-number">2</span>
+                Apakah yang boleh anda lakukan apabila melihat buli siber?
+            </strong>
+            <p>Fikirkan cara membantu mangsa dan menghentikan penyebaran.</p>
+        </div>
+
+        <div class="reflect-card">
+            <strong>
+                <span class="reflect-number">3</span>
+                Bagaimanakah kita boleh mewujudkan ruang digital yang lebih selamat?
+            </strong>
+            <p>Amalkan empati, hormat dan tanggungjawab.</p>
+        </div>
+
+        <div class="home-message" style="margin-top:25px;">
+            <strong>JADILAH PENGGUNA DIGITAL YANG BERTANGGUNGJAWAB</strong>
+            <p>Fikir sebelum klik. Hormati sebelum berkongsi.</p>
+        </div>
+
+        <div style="text-align:center; margin-top:20px;">
+            <button class="primary-btn" onclick="restart()">
+                CUBA SEKALI LAGI ↻
+            </button>
+        </div>
+
+        <div class="footer">
+            JEJAK DIGITAL ANDA · KEMPEN KESEDARAN DIGITAL
+        </div>
+
+        <div class="bottom-nav">
+            <button class="nav-item" onclick="go('home')">⌂</button>
+            <button class="nav-item" onclick="go('feed')">⌕</button>
+            <button class="nav-item" onclick="go('reflection')">♡</button>
+            <button class="nav-item" onclick="go('home')">👤</button>
+        </div>
+    </section>
+
+</div>
+
+
+<script>
+const results = {
+    like: {
+        icon: "❤️",
+        title: "ANDA MEMILIH SUKA",
+        text: "Mungkin menunjukkan sokongan terhadap ejekan dan menyebabkan hantaran negatif mendapat lebih perhatian.",
+        value: "HORMAT",
+        note: "Fikirkan kandungan hantaran sebelum memberikan Like. Sokongan kecil juga boleh mempengaruhi orang lain."
+    },
+
+    positive: {
+        icon: "💗",
+        title: "ANDA MEMILIH KOMEN POSITIF",
+        text: "Memberi semangat dan sokongan kepada mangsa serta membantu mewujudkan suasana yang lebih positif.",
+        value: "KEPRIHATINAN",
+        note: "Kata-kata yang baik boleh membantu mangsa berasa dihargai dan tidak keseorangan."
+    },
+
+    negative: {
+        icon: "😡",
+        title: "ANDA MEMILIH KOMEN NEGATIF",
+        text: "Menyakiti perasaan mangsa dan boleh menggalakkan lebih banyak ejekan.",
+        value: "EMPATI",
+        note: "Cuba memahami perasaan orang lain sebelum menulis komen. Elakkan kata-kata yang menghina."
+    },
+
+    share: {
+        icon: "↗️",
+        title: "ANDA MEMILIH KONGSI",
+        text: "Menyebarkan gambar atau hantaran tanpa izin boleh menjejaskan privasi dan maruah seseorang.",
+        value: "PRIVASI",
+        note: "Dapatkan kebenaran sebelum berkongsi gambar atau maklumat peribadi orang lain."
+    },
+
+    ignore: {
+        icon: "👀",
+        title: "ANDA MEMILIH ABAIKAN",
+        text: "Tidak menyertai ejekan merupakan tindakan yang lebih baik, tetapi mangsa mungkin masih memerlukan bantuan.",
+        value: "KEPRIHATINAN",
+        note: "Selain tidak menyertai buli, anda juga boleh membantu mangsa atau melaporkan kandungan yang berbahaya."
+    },
+
+    report: {
+        icon: "🛡️",
+        title: "ANDA MEMILIH LAPORKAN & SOKONG",
+        text: "Membantu mangsa dan mengambil tindakan untuk menghentikan penyebaran kandungan yang menyakitkan.",
+        value: "TANGGUNGJAWAB",
+        note: "Melaporkan kandungan yang membahayakan dan menyokong mangsa dapat membantu mewujudkan ruang digital yang lebih selamat."
+    }
+};
+
+
+function go(id) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+
+
+function choose(action) {
+    const result = results[action];
+
+    document.getElementById("resultIcon").textContent = result.icon;
+    document.getElementById("resultTitle").textContent = result.title;
+    document.getElementById("resultText").textContent = result.text;
+    document.getElementById("resultValue").textContent = result.value;
+    document.getElementById("resultNote").textContent = result.note;
+
+    go("result");
+}
+
+
+function restart() {
+    go("home");
+}
+</script>
+
+</body>
+</html>
