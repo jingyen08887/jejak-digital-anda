@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -559,6 +558,116 @@ body {
     .choice small {
         font-size: 9px;
     }
+}.nav-item {
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+    color: #555;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    body {
+        padding: 0;
+        background: white;
+        align-items: flex-start;
+    }
+
+    .phone {
+        width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .home {
+        min-height: 100vh;
+    }
+
+    .stories {
+        padding: 8px 10px;
+        gap: 9px;
+    }
+
+    .story {
+        min-width: 50px;
+        font-size: 9px;
+    }
+
+    .story-circle {
+        width: 45px;
+        height: 45px;
+    }
+
+    .post-user {
+        padding: 8px 12px;
+    }
+
+    .avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .post-image {
+        height: 150px;
+    }
+
+    .photo-emoji {
+        font-size: 65px;
+    }
+
+    .post-actions {
+        padding: 7px 12px 2px;
+        font-size: 21px;
+    }
+
+    .post-caption {
+        font-size: 12px;
+        padding: 3px 12px;
+    }
+
+    .comments {
+        padding: 2px 12px;
+        font-size: 11px;
+        line-height: 1.45;
+    }
+
+    .notice {
+        margin: 7px 12px;
+        padding: 7px;
+        font-size: 11px;
+    }
+
+    .question-heading {
+        padding: 9px 12px;
+    }
+
+    .question-heading h2 {
+        font-size: 17px;
+    }
+
+    .choice-list {
+        gap: 7px;
+        padding: 0 10px 18px;
+    }
+
+    .choice {
+        min-height: 75px;
+        padding: 8px 6px;
+    }
+
+    .choice .emoji {
+        font-size: 20px;
+    }
+
+    .choice strong {
+        font-size: 11px;
+    }
+
+    .choice small {
+        font-size: 9px;
+    }
 }
 
 /* VERSION 1.3: REALISTIC RESULT SCREENS */
@@ -850,6 +959,244 @@ body {
 .scene-shield {position:absolute;top:14px;left:calc(50% - 14px);width:28px;height:32px;background:#dcebe0;color:#548260;clip-path:polygon(50% 0,100% 18%,90% 70%,50% 100%,10% 70%,0 18%);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px;z-index:4;}
 @media(max-width:600px){.scene-stage{height:148px}.scene-caption{padding:8px 10px}.impact-box{margin:10px 0 12px}}
 
+/* KESAN: stronger visual emphasis */
+#impactSection {
+    padding: 14px;
+    background: linear-gradient(145deg, #f8eafa, #fff0f3);
+    border: 2px solid #c9a6d8;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(126, 82, 145, .16);
+}
+#impactSection > h3 {
+    display: inline-block;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #fff;
+    background: linear-gradient(110deg, #8c659f, #bd7899);
+    padding: 7px 15px;
+    margin: 0 0 13px;
+    border-radius: 20px;
+    box-shadow: 0 2px 6px rgba(126, 82, 145, .2);
+}
+#impactSection .impact-visual {
+    border: 1px solid #dfcce7;
+    border-radius: 12px;
+    box-shadow: 0 2px 7px rgba(126, 82, 145, .08);
+}
+#impactSection .scene-caption {
+    background: rgba(255, 255, 255, .88);
+    padding: 11px 12px 12px;
+    gap: 5px;
+}
+#impactSection .scene-caption b {
+    font-size: 14px;
+    color: #654875;
+}
+#impactSection .scene-caption span {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #756b7a;
+}
+@media(max-width:600px) {
+    #impactSection { padding: 12px; }
+    #impactSection > h3 { font-size: 16px; }
+}
+
+
+/* TARGETED UPDATE: clearer KESAN + fully visible main photo */
+.post-image {
+    height: auto;
+    min-height: 0;
+    display: block;
+    overflow: hidden;
+    background: #f5edf7;
+}
+.post-image > img {
+    display: block;
+    width: 100%;
+    height: auto !important;
+    max-height: none;
+    object-fit: contain !important;
+}
+#impactSection {
+    margin: 18px 0 16px;
+    padding: 14px;
+    background: linear-gradient(145deg, #fff0f5 0%, #f2e8fb 100%);
+    border: 2px solid #bd8bcf;
+    border-radius: 17px;
+    box-shadow: 0 5px 16px rgba(112, 70, 132, .18);
+}
+#impactSection > h3 {
+    display: block;
+    margin: 0 0 13px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: linear-gradient(100deg, #75458d, #bd6f96);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(112, 70, 132, .2);
+}
+#impactSection > h3::after {
+    content: "AKIBAT DARIPADA TINDAKAN ANDA";
+    display: block;
+    margin-top: 4px;
+    color: rgba(255,255,255,.9);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+#impactSection .impact-visual {
+    overflow: hidden;
+    border: 2px solid #e2cde9;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 3px 10px rgba(80, 45, 95, .11);
+}
+#impactSection .scene-stage {
+    height: 180px;
+}
+#impactSection .scene-caption {
+    padding: 12px 13px 13px;
+    gap: 5px;
+    background: #fff;
+    border-top: 1px solid #eaddec;
+}
+#impactSection .scene-caption b {
+    color: #713f86;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+#impactSection .scene-caption span {
+    color: #5f5664;
+    font-size: 12px;
+    line-height: 1.5;
+}
+@media(max-width:600px) {
+    .post-image { height: auto; }
+    .post-image > img { height: auto !important; }
+    #impactSection { margin: 16px 0 14px; padding: 11px; }
+    #impactSection > h3 { font-size: 17px; }
+    #impactSection .scene-stage { height: 170px; }
+}
+
+
+/* TARGETED UPDATE: clearer semi-realistic KESAN scenes */
+#impactSection .scene-stage {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: #f5edf7;
+}
+#impactSection .impact-scene-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+@media(max-width:600px) {
+    #impactSection .scene-stage { height: 190px; }
+}
+</style>    min-height: 0;
+    display: block;
+    overflow: hidden;
+    background: #f5edf7;
+}
+.post-image > img {
+    display: block;
+    width: 100%;
+    height: auto !important;
+    max-height: none;
+    object-fit: contain !important;
+}
+#impactSection {
+    margin: 18px 0 16px;
+    padding: 14px;
+    background: linear-gradient(145deg, #fff0f5 0%, #f2e8fb 100%);
+    border: 2px solid #bd8bcf;
+    border-radius: 17px;
+    box-shadow: 0 5px 16px rgba(112, 70, 132, .18);
+}
+#impactSection > h3 {
+    display: block;
+    margin: 0 0 13px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: linear-gradient(100deg, #75458d, #bd6f96);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(112, 70, 132, .2);
+}
+#impactSection > h3::after {
+    content: "AKIBAT DARIPADA TINDAKAN ANDA";
+    display: block;
+    margin-top: 4px;
+    color: rgba(255,255,255,.9);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+#impactSection .impact-visual {
+    overflow: hidden;
+    border: 2px solid #e2cde9;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 3px 10px rgba(80, 45, 95, .11);
+}
+#impactSection .scene-stage {
+    height: 180px;
+}
+#impactSection .scene-caption {
+    padding: 12px 13px 13px;
+    gap: 5px;
+    background: #fff;
+    border-top: 1px solid #eaddec;
+}
+#impactSection .scene-caption b {
+    color: #713f86;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+#impactSection .scene-caption span {
+    color: #5f5664;
+    font-size: 12px;
+    line-height: 1.5;
+}
+@media(max-width:600px) {
+    .post-image { height: auto; }
+    .post-image > img { height: auto !important; }
+    #impactSection { margin: 16px 0 14px; padding: 11px; }
+    #impactSection > h3 { font-size: 17px; }
+    #impactSection .scene-stage { height: 170px; }
+}
+
+
+/* TARGETED UPDATE: clearer semi-realistic KESAN scenes */
+#impactSection .scene-stage {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: #f5edf7;
+}
+#impactSection .impact-scene-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+@media(max-width:600px) {
+    #impactSection .scene-stage { height: 190px; }
+}
 </style>
 </head>
 
@@ -887,49 +1234,49 @@ body {
                 <div class="story-circle">
                     <div class="story-inner">👤</div>
                 </div>
-                Your story
+                Cerita Anda
             </div>
 
             <div class="story">
                 <div class="story-circle">
                     <div class="story-inner">😊</div>
                 </div>
-                friend_01
+                Rakan_01
             </div>
 
             <div class="story">
                 <div class="story-circle">
                     <div class="story-inner">🌸</div>
                 </div>
-                friend_02
+                Rakan_02
             </div>
 
             <div class="story">
                 <div class="story-circle">
                     <div class="story-inner">⭐</div>
                 </div>
-                friend_03
+                Rakan_03
             </div>
 
             <div class="story">
                 <div class="story-circle">
                     <div class="story-inner">🦋</div>
                 </div>
-                friend_04
+                Rakan_04
             </div>
         </div>
 
         <div class="post-user">
             <div class="avatar">👤</div>
             <div>
-                <div class="username">classmate_01</div>
+                <div class="username">Rakan_Kelas_01</div>
                 <div class="location">Kampus</div>
             </div>
             <div class="more">•••</div>
         </div>
 
         <div class="post-image">
-            <div class="photo-emoji">📸</div>
+            <img src="images/gambar_utama.png" alt="Gambar minuman tertumpah pada pakaian rakan sekelas" style="width:100%;height:auto;object-fit:contain;display:block;">
             <div class="photo-label">Gambar rakan sekelas</div>
         </div>
 
@@ -941,13 +1288,13 @@ body {
         </div>
 
         <div class="post-caption">
-            <strong>classmate_01</strong>
+            <strong>Rakan_Kelas_01</strong>
             Lihatlah gambar dia 😂 Memang memalukan!
         </div>
 
         <div class="comments">
-            <div><strong>friend_02</strong> Hahaha 😂</div>
-            <div><strong>friend_03</strong> Memang lawak!</div>
+            <div><strong>Rakan_02</strong> Hahaha 😂</div>
+            <div><strong>Rakan_03</strong> Memang lawak!</div>
         </div>
 
         <div class="notice">
@@ -963,7 +1310,7 @@ body {
 
             <button class="choice" onclick="choose('like')">
                 <span class="emoji">❤️</span>
-                <strong>Suka (Like)</strong>
+                <strong>Suka</strong>
                 <small>Menyukai hantaran</small>
             </button>
 
@@ -981,13 +1328,13 @@ body {
 
             <button class="choice" onclick="choose('share')">
                 <span class="emoji">📤</span>
-                <strong>Kongsi (Share)</strong>
+                <strong>Kongsi</strong>
                 <small>Menyebarkan hantaran</small>
             </button>
 
             <button class="choice" onclick="choose('ignore')">
                 <span class="emoji">🙈</span>
-                <strong>Abaikan (Ignore)</strong>
+                <strong>Abaikan</strong>
                 <small>Mengabaikan hantaran</small>
             </button>
 
@@ -1090,21 +1437,17 @@ const results = {
         title: 'Anda Menyukai Hantaran', avatar: 'C',
         visual: `
           <div class="ig-preview">
-            <div class="ig-preview-head"><div class="ig-mini-avatar">C</div><span>classmate_01</span><span style="margin-left:auto;color:#999;">•••</span></div>
+            <div class="ig-preview-head"><div class="ig-mini-avatar">C</div><span>Rakan_Kelas_01</span><span style="margin-left:auto;color:#999;">•••</span></div>
             <div class="ig-preview-photo">Gambar rakan sekelas · tanpa izin</div>
             <div class="ig-actions">♥　◯　➤</div>
             <div class="ig-likes">26 suka</div>
-            <div class="ig-caption"><b>classmate_01</b> Lihatlah gambar dia 😂</div>
+            <div class="ig-caption"><b>Rakan_Kelas_01</b> Lihatlah gambar dia 😂</div>
           </div>
           <div class="activity-card"><div class="activity-row"><div class="activity-bubble">♥</div><div><b>you menyukai hantaran ini</b><br><span>Interaksi bertambah</span></div></div></div>`,
         text: 'Satu like boleh menarik lebih banyak perhatian.',
         impact: `
           <div class="impact-visual">
-            <div class="scene-stage like-stage">
-              <div class="mini-post"><div class="mini-post-head"><i></i><span></span><b>•••</b></div><div class="mini-post-image"></div><div class="mini-post-foot">♥　26 suka</div></div>
-              <div class="scene-person person-small"><i class="person-head"></i><i class="person-body"></i></div>
-              <div class="scene-pop">+ likes</div>
-            </div>
+            <div class="scene-stage"><img class="impact-scene-image" src="images/kesan_1.jpg" alt="Interaksi meningkat"></div>
             <div class="scene-caption"><b>Interaksi meningkat</b><span>Hantaran semakin mendapat perhatian</span></div>
           </div>`
     },
@@ -1112,20 +1455,15 @@ const results = {
         title: 'Anda Memberi Komen Positif', avatar: 'C',
         visual: `
           <div class="ig-preview">
-            <div class="ig-preview-head"><div class="ig-mini-avatar">C</div><span>classmate_01</span></div>
-            <div class="ig-comment"><div class="ig-mini-avatar">Y</div><div class="ig-comment-text"><b>you</b> Hormati privasi dia. ❤️<small>Baru sahaja · Balas</small></div><span class="ig-heart">♡</span></div>
-            <div class="ig-comment"><div class="ig-mini-avatar">F2</div><div class="ig-comment-text"><b>friend_02</b> Jangan sebarkan gambar ini.<small>1 minit · Balas</small></div><span class="ig-heart">♡</span></div>
+            <div class="ig-preview-head"><div class="ig-mini-avatar">C</div><span>Rakan_Kelas_01</span></div>
+            <div class="ig-comment"><div class="ig-mini-avatar">Y</div><div class="ig-comment-text"><b>Anda</b> Hormati privasi dia. ❤️<small>Baru sahaja · Balas</small></div><span class="ig-heart">♡</span></div>
+            <div class="ig-comment"><div class="ig-mini-avatar">F2</div><div class="ig-comment-text"><b>Rakan_02</b> Jangan sebarkan gambar ini.<small>1 minit · Balas</small></div><span class="ig-heart">♡</span></div>
           </div>
           <div class="dm-preview"><div class="dm-label">Mesej peribadi</div><div class="dm-bubble sent">Awak okay?</div><div class="dm-bubble">Terima kasih. ❤️</div></div>`,
         text: 'Sokongan kecil boleh membuatkan mangsa rasa dihargai.',
         impact: `
           <div class="impact-visual">
-            <div class="scene-stage support-stage">
-              <div class="scene-person"><i class="person-head"></i><i class="person-body"></i></div>
-              <div class="scene-person friend-person"><i class="person-head"></i><i class="person-body"></i></div>
-              <div class="scene-chat-bubble">Awak okay?</div>
-              <div class="scene-heart">♥</div>
-            </div>
+            <div class="scene-stage"><img class="impact-scene-image" src="images/kesan_2.jpg" alt="Mangsa mendapat sokongan"></div>
             <div class="scene-caption"><b>Mangsa mendapat sokongan</b><span>Rakan menunjukkan bahawa dia tidak keseorangan</span></div>
           </div>`
     },
@@ -1133,20 +1471,16 @@ const results = {
         title: 'Anda Meninggalkan Komen Negatif', avatar: 'C',
         visual: `
           <div class="ig-preview">
-            <div class="ig-preview-head"><div class="ig-mini-avatar">C</div><span>classmate_01</span></div>
-            <div class="ig-comment"><div class="ig-mini-avatar">Y</div><div class="ig-comment-text"><b>you</b> Memang memalukan! 😂<small>Baru sahaja · Balas</small></div><span class="ig-heart">♡</span></div>
-            <div class="ig-comment"><div class="ig-mini-avatar">U1</div><div class="ig-comment-text"><b>user_01</b> Hahaha, semua tengok!<small>2 minit · Balas</small></div><span class="ig-heart">♡</span></div>
-            <div class="ig-comment"><div class="ig-mini-avatar">U2</div><div class="ig-comment-text"><b>user_02</b> Padam gambar ni.<small>3 minit · Balas</small></div><span class="ig-heart">♡</span></div>
+            <div class="ig-preview-head"><div class="ig-mini-avatar">C</div><span>Rakan_Kelas_01</span></div>
+            <div class="ig-comment"><div class="ig-mini-avatar">Y</div><div class="ig-comment-text"><b>Anda</b> Memang memalukan! 😂<small>Baru sahaja · Balas</small></div><span class="ig-heart">♡</span></div>
+            <div class="ig-comment"><div class="ig-mini-avatar">U1</div><div class="ig-comment-text"><b>Pengguna_01</b> Hahaha, semua tengok!<small>2 minit · Balas</small></div><span class="ig-heart">♡</span></div>
+            <div class="ig-comment"><div class="ig-mini-avatar">U2</div><div class="ig-comment-text"><b>Pengguna_02</b> Padam gambar ni.<small>3 minit · Balas</small></div><span class="ig-heart">♡</span></div>
           </div>
-          <div class="dm-preview"><div class="dm-label">Mesej peribadi · classmate_01</div><div class="dm-bubble">Saya malu nak datang kelas…</div></div>`,
+          <div class="dm-preview"><div class="dm-label">Mesej peribadi · Rakan_Kelas_01</div><div class="dm-bubble">Saya malu nak datang kelas…</div></div>`,
         text: 'Komen menghina boleh melukakan emosi mangsa.',
         impact: `
           <div class="impact-visual">
-            <div class="scene-stage hurt-stage">
-              <div class="scene-phone"><div class="phone-speaker"></div><div class="phone-alert">3 komen baharu</div><div class="phone-line"></div><div class="phone-line short"></div><div class="phone-line"></div></div>
-              <div class="scene-person lonely-person"><i class="person-head"></i><i class="person-body"></i></div>
-              <div class="scene-thought">…</div>
-            </div>
+            <div class="scene-stage"><img class="impact-scene-image" src="images/kesan_3.jpg" alt="Emosi terjejas"></div>
             <div class="scene-caption"><b>Emosi terjejas</b><span>Mangsa mungkin berasa malu atau takut</span></div>
           </div>`
     },
@@ -1154,20 +1488,14 @@ const results = {
         title: 'Anda Berkongsi Hantaran', avatar: 'C',
         visual: `
           <div class="ig-preview">
-            <div class="ig-preview-head"><div class="ig-mini-avatar">C</div><span>classmate_01</span></div>
+            <div class="ig-preview-head"><div class="ig-mini-avatar">C</div><span>Rakan_Kelas_01</span></div>
             <div class="ig-preview-photo">Gambar rakan sekelas · dikongsi</div>
           </div>
           <div class="dm-preview"><div class="dm-label">Group chat · 8 ahli</div><div class="dm-bubble sent">Tengok gambar ni 😂</div><div class="dm-bubble">Aku hantar ke group lain.</div><div class="dm-label">Group chat · 16 ahli</div></div>`,
         text: 'Gambar boleh tersebar ke kumpulan lain.',
         impact: `
           <div class="impact-visual">
-            <div class="scene-stage spread-stage">
-              <div class="share-node main-node"><i class="node-phone"></i><span>Anda</span></div>
-              <div class="share-link link-one"></div><div class="share-link link-two"></div>
-              <div class="share-node node-left"><i class="node-group"></i><span>Group A</span></div>
-              <div class="share-node node-right"><i class="node-group"></i><span>Group B</span></div>
-              <div class="share-node node-bottom"><i class="node-group"></i><span>Group C</span></div>
-            </div>
+            <div class="scene-stage"><img class="impact-scene-image" src="images/kesan_4.jpg" alt="Privasi terjejas"></div>
             <div class="scene-caption"><b>Privasi terjejas</b><span>Perkongsian boleh tersebar di luar kawalan</span></div>
           </div>`
     },
@@ -1175,20 +1503,16 @@ const results = {
         title: 'Anda Mengabaikan Hantaran', avatar: 'C',
         visual: `
           <div class="ig-preview">
-            <div class="ig-preview-head"><div class="ig-mini-avatar">C</div><span>classmate_01</span></div>
+            <div class="ig-preview-head"><div class="ig-mini-avatar">C</div><span>Rakan_Kelas_01</span></div>
             <div class="ig-preview-photo">Hantaran masih dipaparkan</div>
-            <div class="ig-comment"><div class="ig-mini-avatar">U1</div><div class="ig-comment-text"><b>user_01</b> Memang lawak 😂<small>5 minit · Balas</small></div></div>
-            <div class="ig-comment"><div class="ig-mini-avatar">U2</div><div class="ig-comment-text"><b>user_02</b> Hahaha!<small>6 minit · Balas</small></div></div>
+            <div class="ig-comment"><div class="ig-mini-avatar">U1</div><div class="ig-comment-text"><b>Pengguna_01</b> Memang lawak 😂<small>5 minit · Balas</small></div></div>
+            <div class="ig-comment"><div class="ig-mini-avatar">U2</div><div class="ig-comment-text"><b>Pengguna_02</b> Hahaha!<small>6 minit · Balas</small></div></div>
           </div>
           <div class="activity-card"><div class="activity-row"><div class="activity-bubble">•</div><div><b>Anda melihat hantaran ini</b><br><span>Tiada tindakan lanjut</span></div></div></div>`,
         text: 'Mangsa mungkin masih tidak mendapat sokongan.',
         impact: `
           <div class="impact-visual">
-            <div class="scene-stage alone-stage">
-              <div class="faded-person"><i class="person-head"></i><i class="person-body"></i></div>
-              <div class="scene-person lonely-person"><i class="person-head"></i><i class="person-body"></i></div>
-              <div class="empty-chat">Tiada mesej sokongan</div>
-            </div>
+            <div class="scene-stage"><img class="impact-scene-image" src="images/kesan_5.jpg" alt="Tiada sokongan diberikan"></div>
             <div class="scene-caption"><b>Tiada sokongan diberikan</b><span>Mengabaikan bukan mengejek, tetapi bantuan masih diperlukan</span></div>
           </div>`
     },
@@ -1200,12 +1524,7 @@ const results = {
         text: 'Anda melapor kandungan dan menghubungi mangsa.',
         impact: `
           <div class="impact-visual">
-            <div class="scene-stage report-stage">
-              <div class="scene-shield">✓</div>
-              <div class="scene-person"><i class="person-head"></i><i class="person-body"></i></div>
-              <div class="scene-person friend-person"><i class="person-head"></i><i class="person-body"></i></div>
-              <div class="scene-chat-bubble">Saya ada di sini.</div>
-            </div>
+            <div class="scene-stage"><img class="impact-scene-image" src="images/kesan_6.jpg" alt="Laporkan dan bantu"></div>
             <div class="scene-caption"><b>Laporkan dan bantu</b><span>Platform menerima laporan; rakan memberi sokongan</span></div>
           </div>`
     }
